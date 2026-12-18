@@ -193,7 +193,55 @@ input:not([type="range"]):not([type="checkbox"]),select,textarea{font-size:16px}
 
 nav{grid-template-columns:1fr!important}
 .notice,.status,.story{overflow-wrap:anywhere}
-</style></head><body><header><div class="shell"><div class="eyebrow">淡江大學｜電子與電腦科技</div><h1>口袋科技實驗室</h1><p>用手機動手做十個科技實驗，探索晶片、人工智慧和智慧機器人。</p></div></header><main class="shell"><div id="openBar" class="open-bar" hidden><p id="openNote">要用體感或麥克風，請先獨立開啟。其他功能可直接在這裡操作。</p><button id="openAlone" class="primary">獨立開啟</button></div><nav aria-label="平台導覽"><button data-page="home" class="active">活動列表</button></nav><section id="home"><div class="home-head"><h2>每週科技實驗</h2><span class="progress" id="progressText">0 / 10 項已完成</span></div><div class="lesson-grid"><button class="lesson-card" data-page="logic"><div class="badge-line"><span class="week">第 02 週</span><span>3/2</span><span class="kind">實際電路模擬</span></div><h3>晶片邏輯與顯示科技</h3><p>操控邏輯閘、RGB 像素與 LCD／OLED 顯示原理，探索消費電子。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="compute"><div class="badge-line"><span class="week">第 03 週</span><span>3/9</span><span class="kind">運算模型</span></div><h3>CPU、GPU、NPU 運算探索</h3><p>改變平行運算條件，再為影像、AI 推論及一般工作分配處理器。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="iot"><div class="badge-line"><span class="week">第 04 週</span><span>3/16</span><span class="kind">規則模擬</span></div><h3>智慧家庭與行動通訊</h3><p>用拍手和搖晃觸發智慧家電規則，再模擬雲端／邊緣資料傳輸。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="learn"><div class="badge-line"><span class="week">第 05 週</span><span>3/23</span><span class="kind">實際分類演算法</span></div><h3>大數據與 AI 分類實驗</h3><p>調整資料量、類別比例與標籤品質，訓練模型並比較固定測試集準確率。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="webcraft"><div class="badge-line"><span class="week">第 06 週</span><span>3/30</span><span class="kind">網頁製作</span></div><h3>AI 網頁創作挑戰</h3><p>設計遊戲、產生提示詞，試玩或預覽 AI 回傳的 HTML。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="creative"><div class="badge-line"><span class="week">第 08 週</span><span>4/13</span><span class="kind">瀏覽器創作</span></div><h3>多模態創意工坊</h3><p>製作故事卡、語音與跨模態提示詞。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="agent"><div class="badge-line"><span class="week">第 11 週</span><span>5/4</span><span class="kind">流程模擬</span></div><h3>AI Agent 任務挑戰</h3><p>將多步驟工具卡排成工作流程並試著執行。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="robot"><div class="badge-line"><span class="week">第 12 週</span><span>5/11</span><span class="kind">實際搜尋演算法</span></div><h3>機器人迷宮</h3><p>用虛擬搖桿遙控機器人，再和最短路徑比較。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="sensor"><div class="badge-line"><span class="week">第 13 週</span><span>5/18</span><span class="kind">手機方向感測</span></div><h3>手機體感避障挑戰</h3><p>傾斜手機收集星星，再體驗訊號延遲與斷線下的遠端駕駛。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="detective"><div class="badge-line"><span class="week">第 14 週</span><span>5/25</span><span class="kind">查證情境模擬</span></div><h3>真假 AI 偵探</h3><p>採集來源、時間及佐證線索，提出可信度判斷。</p><span class="completion">進入活動 →</span></button></div><p class="notice">所有實驗皆可在本機網頁操作。裝置可能有不同的感測器或語音功能支援，體感實驗備有方向鍵操作。</p></section><section id="logic">
+
+/* 手機單頁版面 */
+details.challenge{padding:0 14px}
+details>summary{cursor:pointer;font-weight:700;color:var(--blue);padding:12px 0}
+details.challenge[open]{padding-bottom:14px}
+.in-lesson header{display:none}
+.in-lesson nav{margin:10px 0;justify-content:start;grid-template-columns:auto!important}
+.in-lesson nav button{padding:6px 14px;background:#fff;color:var(--ink);border-color:var(--line)}
+.record{padding-top:4px;padding-bottom:4px}
+#robot{max-width:560px;margin:0 auto}
+#robot .board{width:min(100%,calc(100vh - 330px));width:min(100%,calc(100dvh - 330px));min-width:232px;max-width:440px;margin:8px auto;gap:3px;padding:5px}
+#robot .cell{min-width:0;font-size:clamp(10px,3vw,18px)}
+#robot .score{margin:6px 0;gap:6px}
+#robot .score div{display:flex;justify-content:center;align-items:baseline;gap:5px;padding:5px 2px;font-size:12px}
+#robot .score b{font-size:15px}
+#robot .status{margin:0;min-height:50px;padding:5px 10px;font-size:13.5px;line-height:1.45;display:flex;align-items:center}
+.pad{display:grid;grid-template-columns:140px 1fr;gap:14px;align-items:center;margin-top:10px}
+.pad .stick{margin:0;width:140px;height:140px}
+.pad .stick i{left:42px;top:42px;width:50px;height:50px}
+.pad .stick button{position:absolute;width:40px;height:40px;min-height:0;padding:0;border:0;background:none;color:#55707f;font-size:15px;touch-action:none}
+.pad .stick button:nth-of-type(1){left:47px;top:0}.pad .stick button:nth-of-type(2){left:0;top:47px}
+.pad .stick button:nth-of-type(3){right:0;top:47px}.pad .stick button:nth-of-type(4){left:47px;bottom:0}
+.pad-buttons{display:grid;gap:6px}.pad-buttons button{padding:6px 4px;min-height:42px;width:100%}
+.pad-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.best{text-align:center;margin:6px 0 0}
+#robot details.challenge{margin-top:8px}
+.drive-wrap,.steer-row{max-width:min(360px,calc((100vh - 170px)*.75));max-width:min(360px,calc((100dvh - 170px)*.75))}
+.drive-wrap{scroll-margin:10px}
+@media (max-width:640px){.in-lesson section{padding:10px 12px}.in-lesson h2{font-size:19px;margin-bottom:4px}.in-lesson nav{margin:6px 0}.in-lesson nav button{min-height:36px;padding:3px 12px;font-size:14px}}
+.tabs{display:flex;gap:6px;margin:0 0 12px}
+.tabs button{flex:1;padding:6px 4px;min-height:42px;font-size:14px;line-height:1.3}
+.tabs~.extension{margin-top:0;padding-top:0;border-top:0}
+.in-lesson main{padding-top:8px}
+.in-lesson:not(.framed) main{position:relative}
+.in-lesson:not(.framed) nav{position:absolute;right:24px;top:15px;margin:0;z-index:2}
+.in-lesson:not(.framed) section h2{padding-right:112px;min-height:34px}
+body:not(.in-lesson) nav{display:none}
+main>section{scroll-margin-top:60px}
+.home-head{margin-top:18px}
+
+/* 第 4 週：虛擬房間置頂，捲動時仍看得到 */
+#iot .room{position:sticky;top:6px;z-index:3;height:148px;margin:0 0 10px;box-shadow:0 4px 12px #14354c2e}
+#iot .room .r-lamp{height:26px}#iot .room .r-lamp::after{top:24px}
+#iot .room .r-fan{top:30px}#iot .room .r-alarm{top:42px}
+#iot .device-house{display:none}
+#iot .extension h3{font-size:16px;margin:0 0 8px}
+#iot .network-path{margin-top:0}
+@media (max-width:640px){#iot .controls-grid{grid-template-columns:1fr 1fr;gap:8px}#iot .controls-grid .inline-control{grid-column:1/-1}}
+</style></head><body><header><div class="shell"><div class="eyebrow">淡江大學｜電子與電腦科技</div><h1>口袋科技實驗室</h1><p>用手機動手做十個科技實驗，探索晶片、人工智慧和智慧機器人。</p></div></header><main class="shell"><div id="openBar" class="open-bar" hidden><p id="openNote">要用體感或麥克風，請先獨立開啟。其他功能可直接在這裡操作。</p><button id="openAlone" class="primary">獨立開啟</button></div><nav aria-label="平台導覽"><button data-page="home" class="active">← 活動列表</button></nav><section id="home"><div class="home-head"><h2>每週科技實驗</h2><span class="progress" id="progressText">0 / 10 項已完成</span></div><div class="lesson-grid"><button class="lesson-card" data-page="logic"><div class="badge-line"><span class="week">第 02 週</span><span>3/2</span><span class="kind">實際電路模擬</span></div><h3>晶片邏輯與顯示科技</h3><p>操控邏輯閘、RGB 像素與 LCD／OLED 顯示原理，探索消費電子。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="compute"><div class="badge-line"><span class="week">第 03 週</span><span>3/9</span><span class="kind">運算模型</span></div><h3>CPU、GPU、NPU 運算探索</h3><p>改變平行運算條件，再為影像、AI 推論及一般工作分配處理器。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="iot"><div class="badge-line"><span class="week">第 04 週</span><span>3/16</span><span class="kind">規則模擬</span></div><h3>智慧家庭與行動通訊</h3><p>用拍手和搖晃觸發智慧家電規則，再模擬雲端／邊緣資料傳輸。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="learn"><div class="badge-line"><span class="week">第 05 週</span><span>3/23</span><span class="kind">實際分類演算法</span></div><h3>大數據與 AI 分類實驗</h3><p>調整資料量、類別比例與標籤品質，訓練模型並比較固定測試集準確率。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="webcraft"><div class="badge-line"><span class="week">第 06 週</span><span>3/30</span><span class="kind">網頁製作</span></div><h3>AI 網頁創作挑戰</h3><p>設計遊戲、產生提示詞，試玩或預覽 AI 回傳的 HTML。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="creative"><div class="badge-line"><span class="week">第 08 週</span><span>4/13</span><span class="kind">瀏覽器創作</span></div><h3>多模態創意工坊</h3><p>製作故事卡、語音與跨模態提示詞。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="agent"><div class="badge-line"><span class="week">第 11 週</span><span>5/4</span><span class="kind">流程模擬</span></div><h3>AI Agent 任務挑戰</h3><p>將多步驟工具卡排成工作流程並試著執行。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="robot"><div class="badge-line"><span class="week">第 12 週</span><span>5/11</span><span class="kind">實際搜尋演算法</span></div><h3>機器人迷宮</h3><p>用虛擬搖桿遙控機器人，再和最短路徑比較。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="sensor"><div class="badge-line"><span class="week">第 13 週</span><span>5/18</span><span class="kind">手機方向感測</span></div><h3>手機體感避障挑戰</h3><p>傾斜手機收集星星，再體驗訊號延遲與斷線下的遠端駕駛。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="detective"><div class="badge-line"><span class="week">第 14 週</span><span>5/25</span><span class="kind">查證情境模擬</span></div><h3>真假 AI 偵探</h3><p>採集來源、時間及佐證線索，提出可信度判斷。</p><span class="completion">進入活動 →</span></button></div><p class="notice">所有實驗皆可在本機網頁操作。裝置可能有不同的感測器或語音功能支援，體感實驗備有方向鍵操作。</p></section><section id="logic">
   <h2>晶片裡的邏輯開關</h2>
   <p class="intro">選擇邏輯閘，再切換 A、B 訊號。觀察輸出以及燈泡變化。</p>
   <label class="label" for="gateSelect">選擇邏輯閘</label>
@@ -204,37 +252,37 @@ nav{grid-template-columns:1fr!important}
     <div class="lamp"><div id="bulb" class="bulb" aria-label="燈泡"></div><span id="outputLabel">輸出 0</span></div>
   </div>
   <div class="status" id="logicStatus" aria-live="polite"></div>
-  <div class="challenge"><strong>動手挑戰</strong><br>設計一個「只有一個按鈕被按下時才亮燈」的系統。試完四種 A、B 組合，再比較不同邏輯閘。</div>
+  <details class="challenge"><summary>動手挑戰（點開看任務）</summary>設計一個「只有一個按鈕被按下時才亮燈」的系統。試完四種 A、B 組合，再比較不同邏輯閘。</details>
 <div class="extension"><h3>消費電子與顯示科技｜RGB 像素實驗</h3><p class="notice">手機、平板及穿戴裝置透過晶片處理資料，再以顯示面板把數位訊號轉成圖像。調整三原色，看看一個像素如何形成不同顏色。</p>
 <div class="controls-grid"><label>顯示技術<select id="panelType"><option value="lcd">LCD 液晶顯示</option><option value="oled">OLED 有機發光顯示</option></select></label><label>消費性電子產品<select id="deviceType"><option value="phone">智慧手機</option><option value="watch">智慧手錶</option><option value="tv">智慧電視</option></select></label><label>紅 R <strong id="redValue">255</strong><input id="red" type="range" min="0" max="255" value="255"></label><label>綠 G <strong id="greenValue">90</strong><input id="green" type="range" min="0" max="255" value="90"></label><label>藍 B <strong id="blueValue">40</strong><input id="blue" type="range" min="0" max="255" value="40"></label></div>
 <div class="screen-demo"><div class="color-preview" id="colorPreview"><strong id="rgbLabel">RGB</strong><div id="subpixels" class="subpixels"><i></i><i></i><i></i></div></div><div class="panel-model"><div id="pixelModel" class="panel-pixel">顯示像素</div><div id="backlightModel" class="backlight">背光</div><p id="panelStatus"></p></div></div>
 <div class="row"><button id="pureBlack">設定純黑</button><button id="pureWhite">設定白色</button><button id="mixColor">設定紫色</button></div><div class="status" id="displayStatus" aria-live="polite"></div><p class="notice">圖示為簡化顯示原理，實際面板結構、色彩與耗電會因產品而異。</p>
-<div class="challenge"><strong>延伸挑戰</strong><br>將像素設成純黑，比較 LCD 背光與 OLED 像素發光的差異。再用三個滑桿混出想要的顏色。</div></div></section>
+<details class="challenge"><summary>延伸挑戰（點開看任務）</summary>將像素設成純黑，比較 LCD 背光與 OLED 像素發光的差異。再用三個滑桿混出想要的顏色。</details></div></section>
 <section id="compute" hidden>
  <h2>CPU 與 GPU 運算競速</h2><p class="intro">把同一批相同工作的任務派給 CPU 與 GPU，觀察兩邊的完成時間。</p>
  <div class="controls-grid"><label>待處理任務 <strong id="taskVal">48</strong><input id="taskCount" type="range" min="8" max="128" step="8" value="48"></label><label>GPU 平行通道 <strong id="laneVal">8</strong><input id="laneCount" type="range" min="2" max="16" step="2" value="8"></label><label>GPU 啟動成本（模擬時間）<strong id="overheadVal">2</strong><input id="overhead" type="range" min="0" max="8" value="2"></label></div>
  <div class="race"><div><div class="spread"><strong>CPU（2 通道）</strong><output id="cpuTime">0</output></div><div class="bar"><span id="cpuBar"></span></div><div id="cpuDots" class="task-grid"></div></div><div><div class="spread"><strong>GPU</strong><output id="gpuTime">0</output></div><div class="bar"><span id="gpuBar"></span></div><div id="gpuDots" class="task-grid"></div></div></div>
  <div class="row"><button class="primary" id="raceStart">開始競速</button><button id="raceReset">重設參數</button></div><div class="status" id="raceResult" aria-live="polite">先調整參數，再開始競速。</div>
  <p class="notice">這是相同任務及固定通道的簡化模型；實際處理器還會受到記憶體頻寬、任務相依性、傳輸及軟體的影響。</p>
- <div class="challenge"><strong>動手挑戰</strong><br>用 8 個任務及 128 個任務各跑一次。調高啟動成本，看看 GPU 在哪一種情況較有優勢。</div>
+ <details class="challenge"><summary>動手挑戰（點開看任務）</summary>用 8 個任務及 128 個任務各跑一次。調高啟動成本，看看 GPU 在哪一種情況較有優勢。</details>
 <div class="extension"><h3>電腦科技演進與 AI 處理器｜任務分配</h3><p class="notice">從大型電腦、個人電腦到行動裝置及 AI 加速器，不同應用使運算架構逐步演進。選擇時代與任務，探索處理器的分工。</p>
 <div class="controls-grid"><label>電腦演進情境<select id="computerEra"><option value="large">早期大型電腦</option><option value="pc">個人電腦普及</option><option value="mobile">行動裝置與 SoC</option><option value="ai">AI 加速運算</option></select></label><label>運算任務<select id="chipTask"><option value="control">開啟檔案、處理流程控制</option><option value="image">大量影像像素運算</option><option value="inference">手機端 AI 模型推論</option></select></label></div>
-<div id="eraInfo" class="status"></div><div class="chip-pick" id="chipPick"><button data-chip="cpu">CPU<small>通用運算</small></button><button data-chip="gpu">GPU<small>平行運算</small></button><button data-chip="npu">NPU<small>AI 專用加速</small></button></div><div id="chipStatus" class="status" aria-live="polite">選擇一種處理器嘗試分配任務。</div><p class="notice">實際裝置可同時使用多種處理器。NPU 是否合適取決於模型支援、硬體與軟體；此活動著重典型分工。</p><div class="challenge"><strong>延伸挑戰</strong><br>為以上三種不同任務分配處理器，說明為何通用、平行或 AI 專用加速各有適用情境。</div></div></section>
+<div id="eraInfo" class="status"></div><div class="chip-pick" id="chipPick"><button data-chip="cpu">CPU<small>通用運算</small></button><button data-chip="gpu">GPU<small>平行運算</small></button><button data-chip="npu">NPU<small>AI 專用加速</small></button></div><div id="chipStatus" class="status" aria-live="polite">選擇一種處理器嘗試分配任務。</div><p class="notice">實際裝置可同時使用多種處理器。NPU 是否合適取決於模型支援、硬體與軟體；此活動著重典型分工。</p><details class="challenge"><summary>延伸挑戰（點開看任務）</summary>為以上三種不同任務分配處理器，說明為何通用、平行或 AI 專用加速各有適用情境。</details></div></section>
 <section id="iot" hidden>
  <h2>智慧家庭控制台</h2><p class="intro">當感測器達到設定條件，設備會依照你設計的規則自動開關。</p>
  <div class="device-house"><div id="fanBadge">風扇 <b>OFF</b></div><div id="lampBadge">照明 <b>OFF</b></div><div id="alarmBadge">警報 <b>OFF</b></div></div>
  <div class="controls-grid"><label>室內溫度 <strong id="tempVal">26°C</strong><input id="temp" type="range" min="16" max="40" value="26"></label><label>環境亮度 <strong id="luxVal">60%</strong><input id="lux" type="range" min="0" max="100" value="60"></label><label class="inline-control"><input id="motion" type="checkbox"> 偵測到移動</label></div>
  <div class="rule-line"><label>感測器<select id="ruleSensor"><option value="temp">溫度</option><option value="lux">亮度</option><option value="motion">移動</option></select></label><label>條件<select id="ruleCompare"><option value="gt">大於</option><option value="lt">小於</option><option value="eq">等於</option></select></label><label>門檻<input id="ruleValue" type="number" value="28"></label><label>設備<select id="ruleDevice"><option value="fan">風扇</option><option value="lamp">照明</option><option value="alarm">警報</option></select></label></div>
  <div class="row"><button class="primary" id="addRule">新增規則</button><button id="presets">載入智慧家庭</button><button id="clearRules">清除</button></div><ul id="ruleList" class="plain-list"></ul>
- <div class="status" id="iotStatus" aria-live="polite">加入規則後即時測試。</div><div class="challenge"><strong>動手挑戰</strong><br>讓天黑自動開燈、氣溫升高開風扇，以及偵測到移動時啟動警報。請測試至少三種情境。</div>
-<div class="extension"><h3>行動通訊與雲端運算｜資料旅程</h3><p class="notice">修改連線方式、資料量與處理位置，比較手機傳送資料到邊緣裝置或雲端的預估時間。</p>
+ <div class="status" id="iotStatus" aria-live="polite">加入規則後即時測試。</div><details class="challenge"><summary>動手挑戰（點開看任務）</summary>讓天黑自動開燈、氣溫升高開風扇，以及偵測到移動時啟動警報。請測試至少三種情境。</details>
+<div class="extension"><h3>行動通訊與雲端運算｜資料旅程</h3><div class="network-path"><span>手機</span><i>↔</i><span id="networkMiddle">Wi-Fi</span><i>↔</i><span id="networkEnd">邊緣節點</span></div><div class="spread"><strong>預估一次資料傳輸</strong><output id="networkTime">—</output></div><div class="bar"><span id="networkBar"></span></div><p class="notice">修改連線方式、資料量與處理位置，比較手機傳送資料到邊緣裝置或雲端的預估時間。</p>
 <div class="controls-grid"><label>連線方式<select id="networkType"><option value="wifi">Wi-Fi</option><option value="4g">4G</option><option value="5g">5G</option><option value="wire">有線網路</option></select></label><label>處理位置<select id="networkTarget"><option value="edge">附近邊緣運算節點</option><option value="cloud">遠端雲端資料中心</option></select></label><label>資料量 <strong id="dataSizeValue">10 MB</strong><input id="dataSize" type="range" min="1" max="100" value="10"></label><label>假設連線速率 <strong id="rateValue">100 Mbps</strong><input id="networkRate" type="range" min="10" max="500" step="10" value="100"></label></div>
-<div class="network-path"><span>手機</span><i>↔</i><span id="networkMiddle">Wi-Fi</span><i>↔</i><span id="networkEnd">邊緣節點</span></div><div class="spread"><strong>預估一次資料傳輸</strong><output id="networkTime">—</output></div><div class="bar"><span id="networkBar"></span></div><div id="networkStatus" class="status" aria-live="polite"></div>
-<p class="notice">速率及延遲採教學用假設值，並非 Wi-Fi、4G、5G 或有線網路的實測或保證效能。</p><div class="challenge"><strong>延伸挑戰</strong><br>先傳送 1 MB，再傳送 100 MB，改變速率與處理位置。討論視訊、智慧感測器與 AI 推論各需要何種網路條件。</div></div><div class="extension"><h3>手機當感測器｜拍手與搖晃</h3><p class="notice">前面用滑桿假裝感測器，現在換成真的：麥克風聽拍手，加速度計感應搖晃。虛擬房間會依你的規則反應。</p>
+<div id="networkStatus" class="status" aria-live="polite"></div>
+<p class="notice">速率及延遲採教學用假設值，並非 Wi-Fi、4G、5G 或有線網路的實測或保證效能。</p><details class="challenge"><summary>延伸挑戰（點開看任務）</summary>先傳送 1 MB，再傳送 100 MB，改變速率與處理位置。討論視訊、智慧感測器與 AI 推論各需要何種網路條件。</details></div><div class="extension"><h3>手機當感測器｜拍手與搖晃</h3>
 <div id="room" class="room"><span class="r-lamp"></span><span id="roomFan" class="r-fan"></span><span class="r-alarm"></span><p id="roomText" aria-live="polite">燈暗｜風扇停止｜警報待命</p></div>
 <div class="bar"><span id="micBar"></span></div><div class="row" style="margin-top:10px"><button id="micOn" class="primary">啟用拍手感測</button><button id="shakeOn" class="primary">啟用搖晃感測</button></div><div class="row" style="margin-top:8px"><button id="fakeClap">按鈕代替拍手</button><button id="fakeShake">按鈕代替搖晃</button></div>
-<div id="senseStatus" class="status" aria-live="polite">先載入智慧家庭規則，再拍手或搖晃手機。</div><p class="notice">拍手切換電燈，搖晃會觸發「移動」感測。聲音只在手機上分析，不錄音也不上傳。全班一起拍手時，別人的聲音也會開你的燈。</p>
-<div class="challenge"><strong>動手挑戰</strong><br>讓搖晃觸發警報。再找出一種「誤觸發」，說明真實的智慧家庭該怎麼避免。</div></div>
+<div id="senseStatus" class="status" aria-live="polite">先到「規則設定」載入智慧家庭，再回來拍手或搖晃手機。</div><p class="notice">前面用滑桿假裝感測器，現在換成真的：麥克風聽拍手，加速度計感應搖晃。虛擬房間會依你的規則反應。</p><p class="notice">拍手切換電燈，搖晃會觸發「移動」感測。聲音只在手機上分析，不錄音也不上傳。全班一起拍手時，別人的聲音也會開你的燈。</p>
+<details class="challenge"><summary>動手挑戰（點開看任務）</summary>讓搖晃觸發警報。再找出一種「誤觸發」，說明真實的智慧家庭該怎麼避免。</details></div>
 </section>
 <section id="webcraft" hidden>
  <h2>AI 網頁創作挑戰</h2><p class="intro">先設計你想玩的網頁，再製作結構完整的提示詞。下方可直接試玩範例遊戲，也能貼上外部 AI 生成的 HTML 進行預覽。</p>
@@ -244,7 +292,7 @@ nav{grid-template-columns:1fr!important}
  <label class="label" for="customHTML">外部 AI 產生的 HTML（選填）</label><textarea id="customHTML" rows="4" placeholder="貼上完整 HTML 後，按預覽網頁"></textarea><button id="previewHTML">預覽網頁</button>
  <iframe id="gameFrame" title="遊戲預覽" sandbox="allow-scripts"></iframe>
  <div class="status" id="webStatus" aria-live="polite">選擇設計條件後，先試玩內建網頁。</div><p class="notice">內建範例是由瀏覽器依選項建立；如需真正的生成式 AI，可將提示詞複製到課堂指定 AI 工具。</p>
- <div class="challenge"><strong>動手挑戰</strong><br>更換主題、難度及風格，製作一個同學願意玩的遊戲。比較提示詞新增規格前後的完成度。</div>
+ <details class="challenge"><summary>動手挑戰（點開看任務）</summary>更換主題、難度及風格，製作一個同學願意玩的遊戲。比較提示詞新增規格前後的完成度。</details>
 </section>
 <section id="creative" hidden>
  <h2>多模態創意工坊</h2><p class="intro">把文字故事轉換成視覺構圖與語音，體驗同一個創意在不同模態中的表達方式。</p>
@@ -253,7 +301,7 @@ nav{grid-template-columns:1fr!important}
  <div class="canvas-wrap" style="margin-top:14px"><canvas id="storyCanvas" width="680" height="450" aria-label="故事卡圖像"></canvas></div><p id="storyText" class="story"></p>
  <label class="label" for="creativePrompt">可複製到生成式 AI 的跨模態提示詞</label><textarea id="creativePrompt" rows="4" readonly></textarea><button id="copyCreative">複製提示詞</button>
  <div class="status" id="creativeStatus" aria-live="polite">填寫角色與行動，製作你的故事卡。</div><p class="notice">本站以程式化圖像及瀏覽器文字轉語音呈現；可再用複製的提示詞進行真正的 AI 圖像、影片或語音生成。</p>
- <div class="challenge"><strong>動手挑戰</strong><br>使用同一個角色製作兩張風格不同的卡片。比較圖像、語音與文字各自傳達了哪些資訊。</div>
+ <details class="challenge"><summary>動手挑戰（點開看任務）</summary>使用同一個角色製作兩張風格不同的卡片。比較圖像、語音與文字各自傳達了哪些資訊。</details>
 </section>
 <section id="agent" hidden>
  <h2>AI Agent 任務挑戰</h2><p class="intro">把工具卡排成工作流程。觀察 Agent 何時需要使用搜尋、整理及檢查工具。</p>
@@ -263,7 +311,7 @@ nav{grid-template-columns:1fr!important}
  <div class="row"><button class="primary" id="runAgent">執行工作流程</button><button id="resetAgent">清除流程</button></div>
  <div id="agentLog" class="log" aria-live="polite"></div>
  <div class="status" id="agentStatus" aria-live="polite">請安排任務規劃、工具使用及結果檢查的順序。</div><p class="notice">本活動是可解釋的流程模擬，工具輸出為預設範例，不會執行外部搜尋或發送資料。</p>
- <div class="challenge"><strong>動手挑戰</strong><br>故意將驗證步驟移到搜尋之前，再重新排序。比較流程能否取得所需的資訊及可靠結果。</div>
+ <details class="challenge"><summary>動手挑戰（點開看任務）</summary>故意將驗證步驟移到搜尋之前，再重新排序。比較流程能否取得所需的資訊及可靠結果。</details>
 </section>
 <section id="sensor" hidden>
  <h2>手機體感避障挑戰</h2><p class="intro">用手機傾斜控制藍色小球，避開灰色障礙，收集 3 顆黃色星星。也可使用方向鍵操作。</p>
@@ -272,7 +320,7 @@ nav{grid-template-columns:1fr!important}
  <div class="spread"><strong id="starCount">星星 0 / 3</strong><span id="angles">方向感測未啟用</span></div>
  <div class="controls" aria-label="小球方向操作"><button class="blank" tabindex="-1"></button><button data-sense="0,-1" aria-label="向上">↑</button><button class="blank" tabindex="-1"></button><button data-sense="-1,0" aria-label="向左">←</button><button data-sense="0,1" aria-label="向下">↓</button><button data-sense="1,0" aria-label="向右">→</button></div>
  <div class="status" id="sensorStatus" aria-live="polite">手機體感需要瀏覽器支援及使用者同意。若無法啟用，請用方向鍵。</div><p class="notice">方向感測通常需要 HTTPS。手機保持直向並放在舒適姿勢後再啟用，以目前角度為控制基準。按住方向鍵可持續移動。</p>
- <div class="challenge"><strong>動手挑戰</strong><br>先用方向鍵，再用手機傾斜操作。討論感測器輸入與控制指令如何影響移動。</div>
+ <details class="challenge"><summary>動手挑戰（點開看任務）</summary>先用方向鍵，再用手機傾斜操作。討論感測器輸入與控制指令如何影響移動。</details>
 <div class="extension"><h3>遠端駕駛｜當訊號變慢或中斷</h3><p class="notice">你在遠端開車，車子只照「收到的指令」行駛。先在正常連線下開一次，再換成延遲和斷線。</p>
 <div class="controls-grid"><label>連線狀況<select id="driveMode"><option value="normal">正常連線</option><option value="delay">訊號延遲</option><option value="drop">間歇斷線</option></select></label><label id="delayBox" hidden>延遲時間 <strong id="delayValue">0.6 秒</strong><input id="driveDelay" type="range" min="200" max="1000" step="100" value="600"></label><label id="safeBox" class="inline-control" hidden><input id="driveSafe" type="checkbox"> 斷線時自動減速</label></div>
 <div class="row"><button id="wheelOn">啟用體感方向盤</button><button id="driveStart" class="primary">開始駕駛</button></div>
@@ -282,7 +330,7 @@ nav{grid-template-columns:1fr!important}
 <div id="driveStatus" class="status" aria-live="polite">可傾斜手機、在畫面上左右拖曳，或按住左右按鈕。</div>
 <table id="driveTable" class="drive-table" hidden><thead><tr><th>連線狀況</th><th>時間</th><th>撞擊</th><th>出車道</th></tr></thead><tbody id="driveRows"></tbody></table>
 <p class="notice">路線固定，方便比較。延遲與斷線時間是教學用設定，不代表真實網路的表現。</p>
-<div class="challenge"><strong>動手挑戰</strong><br>三種連線各開一次並截圖成績。再開啟「斷線時自動減速」，比較安全和速度之間的取捨。</div></div>
+<details class="challenge"><summary>動手挑戰（點開看任務）</summary>三種連線各開一次並截圖成績。再開啟「斷線時自動減速」，比較安全和速度之間的取捨。</details></div>
 </section>
 <section id="detective" hidden>
  <h2>真假 AI 偵探</h2><p class="intro">你收到一則科技新聞或社群訊息。先蒐集證據，再判斷它是否可以信任。</p>
@@ -293,7 +341,7 @@ nav{grid-template-columns:1fr!important}
  <label class="label" for="verdict">你的暫時判斷</label><select id="verdict"><option value="">請選擇</option><option value="supported">目前有可確認的支持證據</option><option value="uncertain">證據不足，先保留判斷</option><option value="misleading">有明確反證，內容具誤導性</option></select>
  <label class="label" for="reason">說明你依據的證據</label><textarea id="reason" rows="3" placeholder="從來源、日期、交叉查證選擇至少一項說明"></textarea><button class="primary" id="judge">提交分析</button>
  <div class="status" id="detectiveStatus" aria-live="polite">請先蒐集至少兩種線索。</div>
- <div class="challenge"><strong>動手挑戰</strong><br>完成至少兩個案件，找出一個容易誤判的線索，並描述如何取得更可靠的證據。</div>
+ <details class="challenge"><summary>動手挑戰（點開看任務）</summary>完成至少兩個案件，找出一個容易誤判的線索，並描述如何取得更可靠的證據。</details>
 </section><section id="learn" hidden>
   <h2>教 AI 辨識兩類資料</h2>
   <p class="intro">在平面上標記兩種樣本，按下訓練，再點一個未知位置讓 AI 分類。</p>
@@ -304,26 +352,21 @@ nav{grid-template-columns:1fr!important}
   <div class="row" style="margin-top:12px"><button id="train" class="primary">訓練模型</button><button id="example">載入範例</button><button id="resetAI">清除</button></div>
   <div class="status" id="aiStatus" aria-live="polite">先放入兩類樣本，再訓練模型。</div>
   <p class="notice">模型使用最近質心分類，將未知點歸為距離較近的一類。背景顏色表示模型預測的區域。</p>
-  <div class="challenge"><strong>動手挑戰</strong><br>先讓兩種樣本分群清楚，接著把一筆樣本放到對方區域。重新訓練，觀察分類界線如何改變。</div>
+  <details class="challenge"><summary>動手挑戰（點開看任務）</summary>先讓兩種樣本分群清楚，接著把一筆樣本放到對方區域。重新訓練，觀察分類界線如何改變。</details>
 <div class="extension"><h3>大數據與資料品質｜訓練資料工廠</h3><p class="notice">真實 AI 需要大量且具有代表性的資料。用滑桿產生不同規模、類別分布及標籤錯誤的資料，再回到分類平面觀察差異。</p>
 <div class="controls-grid"><label>資料量 <strong id="sampleCountValue">48</strong><input id="sampleCount" type="range" min="12" max="120" step="12" value="48"></label><label>藍色類別比例 <strong id="balanceValue">50%</strong><input id="balance" type="range" min="10" max="90" step="10" value="50"></label><label>標籤錯誤比例 <strong id="noiseValue">0%</strong><input id="noise" type="range" min="0" max="40" step="5" value="0"></label></div>
-<div class="row"><button id="generateData" class="primary">產生資料並訓練</button><button id="balancedData">回到平衡組合</button></div><div id="dataStats" class="status" aria-live="polite">生成資料後，使用固定且平衡的測試樣本檢查模型。</div><div class="notice">此活動模擬資料量、資料偏差及標籤品質。測試準確率只反映本實驗的簡化分類器及固定測試資料。</div><div class="challenge"><strong>延伸挑戰</strong><br>比較 12 與 120 筆資料、平衡與失衡類別、0% 與 40% 標籤錯誤。記錄至少兩組準確率與分類界線，說明大數據為何也重視資料品質。</div></div></section><section id="robot" hidden>
+<div class="row"><button id="generateData" class="primary">產生資料並訓練</button><button id="balancedData">回到平衡組合</button></div><div id="dataStats" class="status" aria-live="polite">生成資料後，使用固定且平衡的測試樣本檢查模型。</div><div class="notice">此活動模擬資料量、資料偏差及標籤品質。測試準確率只反映本實驗的簡化分類器及固定測試資料。</div><details class="challenge"><summary>延伸挑戰（點開看任務）</summary>比較 12 與 120 筆資料、平衡與失衡類別、0% 與 40% 標籤錯誤。記錄至少兩組準確率與分類界線，說明大數據為何也重視資料品質。</details></div></section><section id="robot" hidden>
   <h2>智慧機器人避障導航</h2>
-  <p class="intro">藍色機器人要到達黃色目標。點格子新增或移除障礙物，再比較手動與自動導航。</p>
-  <div class="robot-toolbar"><span><i class="dot blue"></i>機器人　<i class="dot" style="background:#f4d374"></i>目標　<i class="dot gray"></i>障礙</span><button id="resetRobot">重設場景</button></div>
-  <div class="board" id="board" aria-label="八乘八導航場景"></div>
   <div class="score"><div>時間<b id="runTime">0.0 秒</b></div><div>步數<b id="runSteps">0 步</b></div><div>碰撞<b id="runHits">0 次</b></div></div>
-  <div id="stick" class="stick" role="application" aria-label="虛擬搖桿，也可用下方方向鍵"><i id="knob"></i></div>
-  <p class="notice" style="text-align:center" id="bestRun">尚無遙控紀錄</p>
-  <div class="controls" aria-label="控制機器人">
-    <button class="blank" tabindex="-1"></button><button data-dir="-1,0" aria-label="向上">↑</button><button class="blank" tabindex="-1"></button>
-    <button data-dir="0,-1" aria-label="向左">←</button><button data-dir="1,0" aria-label="向下">↓</button><button data-dir="0,1" aria-label="向右">→</button>
+  <div class="board" id="board" aria-label="八乘八導航場景，點格子可增減障礙物"></div>
+  <div class="status" id="robotStatus" aria-live="polite">推動搖桿，把 R 送到 ★。點格子可增減障礙物。</div>
+  <div class="pad">
+    <div id="stick" class="stick" role="group" aria-label="虛擬搖桿，拖曳或點方向操作"><button data-dir="-1,0" aria-label="向上">▲</button><button data-dir="0,-1" aria-label="向左">◀</button><button data-dir="0,1" aria-label="向右">▶</button><button data-dir="1,0" aria-label="向下">▼</button><i id="knob"></i></div>
+    <div class="pad-buttons"><button id="auto" class="primary">自動導航</button><button id="plan">顯示最短路徑</button><div class="pad-pair"><button id="retryRobot">回起點</button><button id="resetRobot">重設</button></div></div>
   </div>
-  <div class="row"><button id="retryRobot">回到起點再挑戰</button><button id="plan">規劃最佳路徑</button><button id="auto" class="primary">開始自動導航</button></div>
-  <div class="status" id="robotStatus" aria-live="polite">手動步數 0。先試著移動，或自行設置障礙物。</div>
-  <p class="notice">此網頁採用廣度優先搜尋（BFS），在每步成本相同的格子內尋找最少步數的路徑。</p>
-  <div class="challenge"><strong>動手挑戰</strong><br>用搖桿遙控機器人抵達目標，記下時間與碰撞次數，再和自動導航的步數比較。接著設計一張迷宮讓機器人仍能抵達目標。再封住所有通路，觀察程式如何回報無法抵達。</div>
-</section><aside class="record" id="lessonRecord" hidden><h3 id="recordTitle">學習紀錄</h3><p>完成挑戰後，寫下你做了什麼、改變了哪些條件以及觀察到的結果。</p><textarea id="reflection" rows="3" placeholder="我的操作與觀察…"></textarea><div class="row"><button id="copyRecord">複製學習紀錄</button><button id="markComplete" class="primary">標記完成</button><button data-page="home">返回活動列表</button></div><p class="notice" id="recordStatus"></p></aside><footer>115 學年度第 2 學期｜手機互動教材平台</footer></main><script>const LESSONS=[["02","3/2","logic","晶片邏輯與顯示科技","消費性電子、半導體與顯示技術","操控邏輯閘、RGB 像素與 LCD／OLED 顯示原理，探索消費電子。","實際電路模擬"],["03","3/9","compute","CPU、GPU、NPU 運算探索","電腦科技演進與處理器架構","改變平行運算條件，再為影像、AI 推論及一般工作分配處理器。","運算模型"],["04","3/16","iot","智慧家庭與行動通訊","電腦網路、行動通訊、雲端及物聯網","用拍手和搖晃觸發智慧家電規則，再模擬雲端／邊緣資料傳輸。","規則模擬"],["05","3/23","learn","大數據與 AI 分類實驗","大數據、人工智慧與機器學習","調整資料量、類別比例與標籤品質，訓練模型並比較固定測試集準確率。","實際分類演算法"],["06","3/30","webcraft","AI 網頁創作挑戰","提示詞與互動網頁","設計遊戲、產生提示詞，試玩或預覽 AI 回傳的 HTML。","網頁製作"],["08","4/13","creative","多模態創意工坊","文字、視覺與語音","製作故事卡、語音與跨模態提示詞。","瀏覽器創作"],["11","5/4","agent","AI Agent 任務挑戰","工作流程與任務規劃","將多步驟工具卡排成工作流程並試著執行。","流程模擬"],["12","5/11","robot","機器人迷宮","實體 AI 與導航","用虛擬搖桿遙控機器人，再和最短路徑比較。","實際搜尋演算法"],["13","5/18","sensor","手機體感避障挑戰","方向感測與運動控制","傾斜手機收集星星，再體驗訊號延遲與斷線下的遠端駕駛。","手機方向感測"],["14","5/25","detective","真假 AI 偵探","查證與科技倫理","採集來源、時間及佐證線索，提出可信度判斷。","查證情境模擬"]];
+  <p class="notice best" id="bestRun">尚無遙控紀錄</p>
+  <details class="challenge"><summary>動手挑戰（點開看任務）</summary>用搖桿遙控機器人抵達目標，記下時間與碰撞次數，再和自動導航的步數比較。接著設計一張迷宮讓機器人仍能抵達目標。再封住所有通路，觀察程式如何回報無法抵達。<p class="notice">R 是機器人，★ 是目標，× 是障礙物。自動導航採用廣度優先搜尋（BFS），在每步成本相同的格子內尋找最少步數的路徑。</p></details>
+</section><aside class="record" id="lessonRecord" hidden><details id="recordBox"><summary id="recordTitle">學習紀錄</summary><p>完成挑戰後，寫下你做了什麼、改變了哪些條件以及觀察到的結果。</p><textarea id="reflection" rows="3" placeholder="我的操作與觀察…"></textarea><div class="row"><button id="copyRecord">複製學習紀錄</button><button id="markComplete" class="primary">標記完成</button><button data-page="home">返回活動列表</button></div><p class="notice" id="recordStatus"></p></details></aside><footer>115 學年度第 2 學期｜手機互動教材平台</footer></main><script>const LESSONS=[["02","3/2","logic","晶片邏輯與顯示科技","消費性電子、半導體與顯示技術","操控邏輯閘、RGB 像素與 LCD／OLED 顯示原理，探索消費電子。","實際電路模擬"],["03","3/9","compute","CPU、GPU、NPU 運算探索","電腦科技演進與處理器架構","改變平行運算條件，再為影像、AI 推論及一般工作分配處理器。","運算模型"],["04","3/16","iot","智慧家庭與行動通訊","電腦網路、行動通訊、雲端及物聯網","用拍手和搖晃觸發智慧家電規則，再模擬雲端／邊緣資料傳輸。","規則模擬"],["05","3/23","learn","大數據與 AI 分類實驗","大數據、人工智慧與機器學習","調整資料量、類別比例與標籤品質，訓練模型並比較固定測試集準確率。","實際分類演算法"],["06","3/30","webcraft","AI 網頁創作挑戰","提示詞與互動網頁","設計遊戲、產生提示詞，試玩或預覽 AI 回傳的 HTML。","網頁製作"],["08","4/13","creative","多模態創意工坊","文字、視覺與語音","製作故事卡、語音與跨模態提示詞。","瀏覽器創作"],["11","5/4","agent","AI Agent 任務挑戰","工作流程與任務規劃","將多步驟工具卡排成工作流程並試著執行。","流程模擬"],["12","5/11","robot","機器人迷宮","實體 AI 與導航","用虛擬搖桿遙控機器人，再和最短路徑比較。","實際搜尋演算法"],["13","5/18","sensor","手機體感避障挑戰","方向感測與運動控制","傾斜手機收集星星，再體驗訊號延遲與斷線下的遠端駕駛。","手機方向感測"],["14","5/25","detective","真假 AI 偵探","查證與科技倫理","採集來源、時間及佐證線索，提出可信度判斷。","查證情境模擬"]];
 
 const byId=id=>document.getElementById(id);
 
@@ -461,7 +504,8 @@ function manualMove(dr,dc){
   byId("robotStatus").textContent=position===goal?"抵達目標！總步數 "+steps+"。":"已移動 "+steps+" 步。";
   if(window.interactReady)robotHook("move");
 }
-document.querySelectorAll("[data-dir]").forEach(button=>button.onclick=()=>{
+document.querySelectorAll("[data-dir]").forEach(button=>button.onclick=event=>{
+  if(event&&event.detail)return; // 觸控由搖桿處理，這裡只接鍵盤與輔助工具
   if(window.interactReady)wakeAudio();
   const [dr,dc]=button.dataset.dir.split(",").map(Number);manualMove(dr,dc);
 });
@@ -840,11 +884,12 @@ function navigate(id,updateHash=true){
  if(currentPanel==="robot"&&timer){clearInterval(timer);timer=null;drawBoard();setText("robotStatus","導航已暫停，可重新規劃路徑。")}
  if(currentPanel!==null&&window.interactReady)onLeavePanel(currentPanel);
  currentPanel=id;
+ document.body.classList.toggle("in-lesson",id!=="home");
  document.querySelectorAll("main section").forEach(panel=>panel.hidden=panel.id!==id);
  byId("lessonRecord").hidden=!lessonIds.includes(id);
  if(!byId("lessonRecord").hidden){
   const data=LESSONS.find(row=>row[2]===id);
-  setText("recordTitle","第 "+data[0]+" 週學習紀錄");
+  byId("recordBox").open=false;setText("recordTitle","第 "+data[0]+" 週學習紀錄（點開填寫）");
   byId("reflection").value=drafts.get(id)||"";
   setText("recordStatus",completed.has(id)?"已標記完成。仍可修改學習紀錄。":"可複製後貼到 iClass 或 Google 表單。");
  }
@@ -913,7 +958,7 @@ function shake(){
  const now=Date.now();if(now-lastShake<800)return;lastShake=now;
  byId("motion").checked=true;updateIoT();
  const armed=rules.some(r=>r.sensor==="motion");
- setText("senseStatus",armed?"偵測到搖晃，移動感測器變成 1，三秒後恢復。":"偵測到搖晃，但還沒有「移動」規則。請先按「載入智慧家庭」或自行新增。");
+ setText("senseStatus",armed?"偵測到搖晃，移動感測器變成 1，三秒後恢復。":"偵測到搖晃，但還沒有「移動」規則。請到「規則設定」按「載入智慧家庭」。");
  clearTimeout(shakeEnd);shakeEnd=setTimeout(()=>{byId("motion").checked=false;updateIoT()},3000);
 }
 function onMotion(e){
@@ -1042,7 +1087,7 @@ function finishDrive(){
 function stopDrive(){if(driveFrame!==null){cancelAnimationFrame(driveFrame);driveFrame=null;setText("driveStart","開始駕駛")}}
 function prepareDrive(){stopDrive();drive=newDrive(value("driveMode"),numeric("driveDelay")/1000,byId("driveSafe").checked);byId("delayBox").hidden=drive.mode!=="delay";byId("safeBox").hidden=drive.mode!=="drop";setText("delayValue",drive.delay.toFixed(1)+" 秒");drawDrive()}
 ["driveMode","driveSafe"].forEach(id=>byId(id).onchange=prepareDrive);byId("driveDelay").oninput=prepareDrive;
-byId("driveStart").onclick=()=>{wakeAudio();prepareDrive();tiltBase=null;tiltCmd=wheelTilt?0:null;setText("driveStart","重新開始");setText("driveStatus","沿著道路行駛，避開橘色三角錐。");driveLast=performance.now();driveFrame=requestAnimationFrame(driveTick);byId("driveWrap").scrollIntoView({block:"center"})};
+byId("driveStart").onclick=()=>{wakeAudio();prepareDrive();tiltBase=null;tiltCmd=wheelTilt?0:null;setText("driveStart","重新開始");setText("driveStatus","沿著道路行駛，避開橘色三角錐。");driveLast=performance.now();driveFrame=requestAnimationFrame(driveTick);byId("driveWrap").scrollIntoView({block:"start"})};
 function onWheelTilt(e){
  if(!Number.isFinite(e.gamma)||e.gamma===null)return;
  if(wheelProbe!==null){clearTimeout(wheelProbe);wheelProbe=null;wheelTilt=true;setText("driveStatus","體感方向盤已啟用。直拿手機，左右傾斜來轉彎。")}
@@ -1072,6 +1117,24 @@ function onLeavePanel(id){
 }
 document.addEventListener("visibilitychange",()=>{if(document.hidden){stopMic();stickHeld=false;stickRelease();if(driveFrame!==null){stopDrive();setText("driveStatus","畫面切換，駕駛已停止。請重新開始。")}}});
 
+/* 同一週有多個活動時，用分頁一次顯示一個 */
+let onTabChange=()=>{};
+const tabNames={logic:["邏輯閘","螢幕顯示"],compute:["運算競速","任務分配"],iot:["規則設定","資料傳輸","拍手搖晃"],sensor:["收集星星","遠端駕駛"]};
+Object.entries(tabNames).forEach(([id,names])=>{
+ const sec=byId(id),first=document.createElement("div"),bar=document.createElement("div");bar.className="tabs";
+ Array.from(sec.children).forEach(n=>{if(!n.classList.contains("extension"))first.append(n)});
+ const title=first.querySelector("h2");title.textContent=LESSONS.find(row=>row[2]===id)[3];
+ sec.prepend(title,bar,first);
+ const panes=[first,...Array.from(sec.children).filter(n=>n.classList.contains("extension"))];
+ const stage=id==="iot"?byId("room"):null;if(stage)first.before(stage); // 虛擬房間固定在分頁上方
+ const show=k=>{if(stage)stage.hidden=k===1;panes.forEach((x,i)=>{x.hidden=i!==k});Array.from(bar.children).forEach((b,i)=>{b.classList.toggle("selected",i===k);b.setAttribute("aria-pressed",String(i===k))})};
+ names.forEach((n,k)=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>{onTabChange(id);show(k)};bar.append(b)});
+ if(panes.length!==names.length)throw Error("分頁數量不符："+id);
+ show(0);
+});
+onTabChange=id=>{if(id==="sensor"){stopDrive();stopAllDirections()}};
+
+document.body.classList.toggle("framed",framed);
 window.interactReady=true;updateIoT();
 
 /* Google 協作平台內嵌時，提供獨立分頁 */
