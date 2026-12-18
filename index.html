@@ -275,15 +275,15 @@ main>section{scroll-margin-top:60px}
  <div class="rule-line"><label>感測器<select id="ruleSensor"><option value="temp">溫度</option><option value="lux">亮度</option><option value="motion">移動</option></select></label><label>條件<select id="ruleCompare"><option value="gt">大於</option><option value="lt">小於</option><option value="eq">等於</option></select></label><label>門檻<input id="ruleValue" type="number" value="28"></label><label>設備<select id="ruleDevice"><option value="fan">風扇</option><option value="lamp">照明</option><option value="alarm">警報</option></select></label></div>
  <div class="row"><button class="primary" id="addRule">新增規則</button><button id="presets">載入智慧家庭</button><button id="clearRules">清除</button></div><ul id="ruleList" class="plain-list"></ul>
  <div class="status" id="iotStatus" aria-live="polite">加入規則後即時測試。</div><details class="challenge"><summary>動手挑戰（點開看任務）</summary>讓天黑自動開燈、氣溫升高開風扇，以及偵測到移動時啟動警報。請測試至少三種情境。</details>
-<div class="extension"><h3>行動通訊與雲端運算｜資料旅程</h3><div class="network-path"><span>手機</span><i>↔</i><span id="networkMiddle">Wi-Fi</span><i>↔</i><span id="networkEnd">邊緣節點</span></div><div class="spread"><strong>預估一次資料傳輸</strong><output id="networkTime">—</output></div><div class="bar"><span id="networkBar"></span></div><p class="notice">修改連線方式、資料量與處理位置，比較手機傳送資料到邊緣裝置或雲端的預估時間。</p>
-<div class="controls-grid"><label>連線方式<select id="networkType"><option value="wifi">Wi-Fi</option><option value="4g">4G</option><option value="5g">5G</option><option value="wire">有線網路</option></select></label><label>處理位置<select id="networkTarget"><option value="edge">附近邊緣運算節點</option><option value="cloud">遠端雲端資料中心</option></select></label><label>資料量 <strong id="dataSizeValue">10 MB</strong><input id="dataSize" type="range" min="1" max="100" value="10"></label><label>假設連線速率 <strong id="rateValue">100 Mbps</strong><input id="networkRate" type="range" min="10" max="500" step="10" value="100"></label></div>
-<div id="networkStatus" class="status" aria-live="polite"></div>
-<p class="notice">速率及延遲採教學用假設值，並非 Wi-Fi、4G、5G 或有線網路的實測或保證效能。</p><details class="challenge"><summary>延伸挑戰（點開看任務）</summary>先傳送 1 MB，再傳送 100 MB，改變速率與處理位置。討論視訊、智慧感測器與 AI 推論各需要何種網路條件。</details></div><div class="extension"><h3>手機當感測器｜拍手與搖晃</h3>
+<div class="extension"><h3>手機當感測器｜拍手與搖晃</h3>
 <div id="room" class="room"><span class="r-lamp"></span><span id="roomFan" class="r-fan"></span><span class="r-alarm"></span><p id="roomText" aria-live="polite">燈暗｜風扇停止｜警報待命</p></div>
 <div class="bar"><span id="micBar"></span></div><div class="row" style="margin-top:10px"><button id="micOn" class="primary">啟用拍手感測</button><button id="shakeOn" class="primary">啟用搖晃感測</button></div><div class="row" style="margin-top:8px"><button id="fakeClap">按鈕代替拍手</button><button id="fakeShake">按鈕代替搖晃</button></div>
 <div id="senseStatus" class="status" aria-live="polite">先到「規則設定」載入智慧家庭，再回來拍手或搖晃手機。</div><p class="notice">前面用滑桿假裝感測器，現在換成真的：麥克風聽拍手，加速度計感應搖晃。虛擬房間會依你的規則反應。</p><p class="notice">拍手切換電燈，搖晃會觸發「移動」感測。聲音只在手機上分析，不錄音也不上傳。全班一起拍手時，別人的聲音也會開你的燈。</p>
 <details class="challenge"><summary>動手挑戰（點開看任務）</summary>讓搖晃觸發警報。再找出一種「誤觸發」，說明真實的智慧家庭該怎麼避免。</details></div>
-</section>
+<div class="extension"><h3>行動通訊與雲端運算｜資料旅程</h3><div class="network-path"><span>手機</span><i>↔</i><span id="networkMiddle">Wi-Fi</span><i>↔</i><span id="networkEnd">邊緣節點</span></div><div class="spread"><strong>預估一次資料傳輸</strong><output id="networkTime">—</output></div><div class="bar"><span id="networkBar"></span></div><p class="notice">修改連線方式、資料量與處理位置，比較手機傳送資料到邊緣裝置或雲端的預估時間。</p>
+<div class="controls-grid"><label>連線方式<select id="networkType"><option value="wifi">Wi-Fi</option><option value="4g">4G</option><option value="5g">5G</option><option value="wire">有線網路</option></select></label><label>處理位置<select id="networkTarget"><option value="edge">附近邊緣運算節點</option><option value="cloud">遠端雲端資料中心</option></select></label><label>資料量 <strong id="dataSizeValue">10 MB</strong><input id="dataSize" type="range" min="1" max="100" value="10"></label><label>假設連線速率 <strong id="rateValue">100 Mbps</strong><input id="networkRate" type="range" min="10" max="500" step="10" value="100"></label></div>
+<div id="networkStatus" class="status" aria-live="polite"></div>
+<p class="notice">速率及延遲採教學用假設值，並非 Wi-Fi、4G、5G 或有線網路的實測或保證效能。</p><details class="challenge"><summary>延伸挑戰（點開看任務）</summary>先傳送 1 MB，再傳送 100 MB，改變速率與處理位置。討論視訊、智慧感測器與 AI 推論各需要何種網路條件。</details></div></section>
 <section id="webcraft" hidden>
  <h2>AI 網頁創作挑戰</h2><p class="intro">先設計你想玩的網頁，再製作結構完整的提示詞。下方可直接試玩範例遊戲，也能貼上外部 AI 生成的 HTML 進行預覽。</p>
  <div class="controls-grid"><label>遊戲主題<select id="gameTheme"><option value="reaction">反應力點擊挑戰</option><option value="memory">翻牌記憶配對</option><option value="math">心算競速</option></select></label><label>難度<select id="gameDiff"><option value="easy">簡單</option><option value="medium">中等</option><option value="hard">困難</option></select></label><label>視覺風格<select id="gameStyle"><option value="ocean">海洋藍</option><option value="forest">森林綠</option><option value="sunset">夕陽橘</option></select></label><label>個人創意<input id="gameIdea" type="text" maxlength="100" placeholder="例如：加入太空主題、三十秒計時"></label></div>
@@ -1119,7 +1119,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden){stopMic();
 
 /* 同一週有多個活動時，用分頁一次顯示一個 */
 let onTabChange=()=>{};
-const tabNames={logic:["邏輯閘","螢幕顯示"],compute:["運算競速","任務分配"],iot:["規則設定","資料傳輸","拍手搖晃"],sensor:["收集星星","遠端駕駛"]};
+const tabNames={logic:["邏輯閘","螢幕顯示"],compute:["運算競速","任務分配"],iot:["規則設定","拍手搖晃","資料傳輸"],sensor:["收集星星","遠端駕駛"]};
 Object.entries(tabNames).forEach(([id,names])=>{
  const sec=byId(id),first=document.createElement("div"),bar=document.createElement("div");bar.className="tabs";
  Array.from(sec.children).forEach(n=>{if(!n.classList.contains("extension"))first.append(n)});
@@ -1127,7 +1127,7 @@ Object.entries(tabNames).forEach(([id,names])=>{
  sec.prepend(title,bar,first);
  const panes=[first,...Array.from(sec.children).filter(n=>n.classList.contains("extension"))];
  const stage=id==="iot"?byId("room"):null;if(stage)first.before(stage); // 虛擬房間固定在分頁上方
- const show=k=>{if(stage)stage.hidden=k===1;panes.forEach((x,i)=>{x.hidden=i!==k});Array.from(bar.children).forEach((b,i)=>{b.classList.toggle("selected",i===k);b.setAttribute("aria-pressed",String(i===k))})};
+ const show=k=>{if(stage)stage.hidden=k===2;panes.forEach((x,i)=>{x.hidden=i!==k});Array.from(bar.children).forEach((b,i)=>{b.classList.toggle("selected",i===k);b.setAttribute("aria-pressed",String(i===k))})};
  names.forEach((n,k)=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>{onTabChange(id);show(k)};bar.append(b)});
  if(panes.length!==names.length)throw Error("分頁數量不符："+id);
  show(0);
