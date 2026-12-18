@@ -241,6 +241,11 @@ main>section{scroll-margin-top:60px}
 #iot .extension h3{font-size:16px;margin:0 0 8px}
 #iot .network-path{margin-top:0}
 @media (max-width:640px){#iot .controls-grid{grid-template-columns:1fr 1fr;gap:8px}#iot .controls-grid .inline-control{grid-column:1/-1}}
+
+.voice{background:#f4f8fa;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0 4px}
+.voice .bar{margin:10px 0}.voice label{display:block;font-size:14px;font-weight:700}.voice label strong{float:right;color:var(--teal)}
+.voice input{width:100%;margin-top:8px}.voice .notice{margin:4px 0 0}
+button:disabled{opacity:.45;cursor:default}
 </style></head><body><header><div class="shell"><div class="eyebrow">淡江大學｜電子與電腦科技</div><h1>口袋科技實驗室</h1><p>用手機動手做十個科技實驗，探索晶片、人工智慧和智慧機器人。</p></div></header><main class="shell"><div id="openBar" class="open-bar" hidden><p id="openNote">要用體感或麥克風，請先獨立開啟。其他功能可直接在這裡操作。</p><button id="openAlone" class="primary">獨立開啟</button></div><nav aria-label="平台導覽"><button data-page="home" class="active">← 活動列表</button></nav><section id="home"><div class="home-head"><h2>每週科技實驗</h2><span class="progress" id="progressText">0 / 10 項已完成</span></div><div class="lesson-grid"><button class="lesson-card" data-page="logic"><div class="badge-line"><span class="week">第 02 週</span><span>3/2</span><span class="kind">實際電路模擬</span></div><h3>晶片邏輯與顯示科技</h3><p>操控邏輯閘、RGB 像素與 LCD／OLED 顯示原理，探索消費電子。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="compute"><div class="badge-line"><span class="week">第 03 週</span><span>3/9</span><span class="kind">運算模型</span></div><h3>CPU、GPU、NPU 運算探索</h3><p>改變平行運算條件，再為影像、AI 推論及一般工作分配處理器。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="iot"><div class="badge-line"><span class="week">第 04 週</span><span>3/16</span><span class="kind">規則模擬</span></div><h3>智慧家庭與行動通訊</h3><p>用拍手和搖晃觸發智慧家電規則，再模擬雲端／邊緣資料傳輸。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="learn"><div class="badge-line"><span class="week">第 05 週</span><span>3/23</span><span class="kind">實際分類演算法</span></div><h3>大數據與 AI 分類實驗</h3><p>調整資料量、類別比例與標籤品質，訓練模型並比較固定測試集準確率。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="webcraft"><div class="badge-line"><span class="week">第 06 週</span><span>3/30</span><span class="kind">網頁製作</span></div><h3>AI 網頁創作挑戰</h3><p>設計遊戲、產生提示詞，試玩或預覽 AI 回傳的 HTML。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="creative"><div class="badge-line"><span class="week">第 08 週</span><span>4/13</span><span class="kind">瀏覽器創作</span></div><h3>多模態創意工坊</h3><p>製作故事卡、語音與跨模態提示詞。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="agent"><div class="badge-line"><span class="week">第 11 週</span><span>5/4</span><span class="kind">流程模擬</span></div><h3>AI Agent 任務挑戰</h3><p>將多步驟工具卡排成工作流程並試著執行。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="robot"><div class="badge-line"><span class="week">第 12 週</span><span>5/11</span><span class="kind">實際搜尋演算法</span></div><h3>機器人迷宮</h3><p>用虛擬搖桿遙控機器人，再和最短路徑比較。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="sensor"><div class="badge-line"><span class="week">第 13 週</span><span>5/18</span><span class="kind">手機方向感測</span></div><h3>手機體感避障挑戰</h3><p>傾斜手機收集星星，再體驗訊號延遲與斷線下的遠端駕駛。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="detective"><div class="badge-line"><span class="week">第 14 週</span><span>5/25</span><span class="kind">查證情境模擬</span></div><h3>真假 AI 偵探</h3><p>採集來源、時間及佐證線索，提出可信度判斷。</p><span class="completion">進入活動 →</span></button></div><p class="notice">所有實驗皆可在本機網頁操作。裝置可能有不同的感測器或語音功能支援，體感實驗備有方向鍵操作。</p></section><section id="logic">
   <h2>晶片裡的邏輯開關</h2>
   <p class="intro">選擇邏輯閘，再切換 A、B 訊號。觀察輸出以及燈泡變化。</p>
@@ -297,10 +302,11 @@ main>section{scroll-margin-top:60px}
 <section id="creative" hidden>
  <h2>多模態創意工坊</h2><p class="intro">把文字故事轉換成視覺構圖與語音，體驗同一個創意在不同模態中的表達方式。</p>
  <div class="controls-grid"><label>角色名稱<input id="character" type="text" maxlength="24" value="星際小虎"></label><label>場景<select id="scene"><option value="space">太空探險</option><option value="ocean">深海研究</option><option value="city">智慧城市</option></select></label><label>情緒及配色<select id="mood"><option value="bright">明亮活潑</option><option value="calm">冷靜專注</option><option value="mystery">神祕探索</option></select></label><label>故事行動<input id="action" type="text" maxlength="60" value="找到一個能幫助人類的新發明"></label></div>
- <div class="row"><button class="primary" id="makeStory">製作故事卡</button><button id="speakStory">播放故事語音</button><button id="downloadStory">下載故事卡</button></div>
+ <div class="row"><button class="primary" id="makeStory">製作故事卡</button><button id="downloadStory">下載故事卡</button></div>
  <div class="canvas-wrap" style="margin-top:14px"><canvas id="storyCanvas" width="680" height="450" aria-label="故事卡圖像"></canvas></div><p id="storyText" class="story"></p>
- <label class="label" for="creativePrompt">可複製到生成式 AI 的跨模態提示詞</label><textarea id="creativePrompt" rows="4" readonly></textarea><button id="copyCreative">複製提示詞</button>
- <div class="status" id="creativeStatus" aria-live="polite">填寫角色與行動，製作你的故事卡。</div><p class="notice">本站以程式化圖像及瀏覽器文字轉語音呈現；可再用複製的提示詞進行真正的 AI 圖像、影片或語音生成。</p>
+ <div class="voice"><div class="row"><button id="speakStory" class="primary">播放故事語音</button><button id="stopVoice" disabled>停止</button></div><div class="bar"><span id="voiceBar"></span></div><label>音量 <strong id="voiceVolumeValue">80%</strong><input id="voiceVolume" type="range" min="0" max="100" step="10" value="80"></label><p class="notice">若音量沒有變化，請改用手機的音量鍵。</p></div>
+ <label class="label" for="creativePrompt">給生成式 AI 的提示詞</label><p class="notice">上面的故事卡是網頁程式畫的。想做出真正的 AI 作品，請複製下面這段，貼到老師指定的 AI 工具（例如 ChatGPT 或 Gemini），它會依你的角色寫出圖片提示詞、旁白和短影片分鏡。</p><textarea id="creativePrompt" rows="4" readonly></textarea><button id="copyCreative">複製提示詞</button>
+ <div class="status" id="creativeStatus" aria-live="polite">填寫角色與行動，製作你的故事卡。</div>
  <details class="challenge"><summary>動手挑戰（點開看任務）</summary>使用同一個角色製作兩張風格不同的卡片。比較圖像、語音與文字各自傳達了哪些資訊。</details>
 </section>
 <section id="agent" hidden>
@@ -641,6 +647,7 @@ const storyCanvas=byId("storyCanvas"),storyCtx=storyCanvas.getContext("2d");
 const sceneNames={space:"太空探險",ocean:"深海研究",city:"智慧城市"},moodNames={bright:"明亮活潑",calm:"冷靜專注",mystery:"神祕探索"};
 function wrapText(context,text,maxWidth){const lines=[];let line="";for(const letter of text){if(context.measureText(line+letter).width>maxWidth&&line){lines.push(line);line=letter}else line+=letter}if(line)lines.push(line);return lines}
 function createStory(){
+ if(voiceState!=="idle")stopStory();
  const character=value("character").trim()||"探索者",scene=value("scene"),mood=value("mood"),action=value("action").trim()||"發現新科技";
  const msg=character+"來到"+sceneNames[scene]+"的世界，為了"+action+"，運用智慧科技開啟新的探索旅程。";
  const colors={bright:["#1b6f9b","#f8c952","#f7a456"],calm:["#0f4855","#a2d9cd","#8fb4e8"],mystery:["#25234f","#e2bedf","#8e86e9"]}[mood];
@@ -662,17 +669,40 @@ function storyDesignChanged(){setText("creativeStatus","設計條件已修改，
 ["character","action"].forEach(id=>byId(id).oninput=storyDesignChanged);
 ["scene","mood"].forEach(id=>byId(id).onchange=storyDesignChanged);
 byId("copyCreative").onclick=()=>copyText(value("creativePrompt"),"creativeStatus");
+/* 故事語音：逐句播放。手機瀏覽器的原生暫停不可靠，所以暫停時記住句子，繼續時從該句重播。 */
+let voiceParts=[],voiceIndex=0,voiceState="idle",voiceToken=0,voiceTimer=null;
+const voiceReady=()=>"speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
+function drawVoice(){
+ setText("speakStory",voiceState==="playing"?"暫停":voiceState==="paused"?"繼續播放":"播放故事語音");
+ byId("stopVoice").disabled=voiceState==="idle";
+ byId("voiceBar").style.width=(voiceParts.length?voiceIndex/voiceParts.length*100:0)+"%";
+}
+function haltVoice(){voiceToken++;clearTimeout(voiceTimer);voiceTimer=null;if(voiceReady())speechSynthesis.cancel()}
+function stopStory(){haltVoice();voiceState="idle";voiceIndex=0;drawVoice()}
+function pauseStory(){if(voiceState!=="playing")return;haltVoice();voiceState="paused";drawVoice();setText("creativeStatus","已暫停。按「繼續播放」會從這一句開始。")}
+function speakPart(){
+ if(voiceIndex>=voiceParts.length){stopStory();setText("creativeStatus","故事語音播放完成。");return}
+ const token=++voiceToken,utterance=new SpeechSynthesisUtterance(voiceParts[voiceIndex]);
+ utterance.lang="zh-TW";utterance.rate=0.9;utterance.volume=numeric("voiceVolume")/100;
+ utterance.onend=()=>{if(token!==voiceToken)return;voiceIndex++;drawVoice();speakPart()};
+ utterance.onerror=()=>{if(token!==voiceToken)return;stopStory();setText("creativeStatus","語音播放未完成，請確認裝置支援及語音設定。")};
+ speechSynthesis.speak(utterance);drawVoice();
+}
 byId("speakStory").onclick=()=>{
- if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){setText("creativeStatus","此瀏覽器未支援語音合成，仍可閱讀故事文字。");return}
+ if(!voiceReady()){setText("creativeStatus","此瀏覽器未支援語音合成，仍可閱讀故事文字。");return}
+ if(voiceState==="playing"){pauseStory();return}
  try{
-  speechSynthesis.cancel();
-  const utterance=new SpeechSynthesisUtterance(byId("storyText").textContent);
-  utterance.lang="zh-TW";utterance.rate=0.9;
-  utterance.onend=()=>setText("creativeStatus","故事語音播放完成。");
-  utterance.onerror=()=>setText("creativeStatus","語音播放未完成，請確認裝置支援及語音設定。");
-  speechSynthesis.speak(utterance);setText("creativeStatus","正在播放故事語音。");
- }catch{setText("creativeStatus","裝置未能播放語音，仍可閱讀故事文字。")}
+  if(voiceState==="idle"){voiceParts=byId("storyText").textContent.match(/[^，。！？；]+[，。！？；]*/g)||[];voiceIndex=0;haltVoice()}
+  voiceState="playing";setText("creativeStatus","正在播放故事語音。");speakPart();
+ }catch{stopStory();setText("creativeStatus","裝置未能播放語音，仍可閱讀故事文字。")}
 };
+byId("stopVoice").onclick=()=>{stopStory();setText("creativeStatus","語音已停止。")};
+byId("voiceVolume").oninput=()=>setText("voiceVolumeValue",value("voiceVolume")+"%");
+byId("voiceVolume").onchange=()=>{ // 播放中改音量：以新音量重播目前這一句
+ setText("voiceVolumeValue",value("voiceVolume")+"%");
+ if(voiceState==="playing"){haltVoice();voiceTimer=setTimeout(speakPart,80)}
+};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pauseStory()});
 byId("downloadStory").onclick=()=>{try{downloadImage(storyCanvas.toDataURL("image/png"),"多模態故事卡.png");setText("creativeStatus","已送出故事卡下載，請查看瀏覽器的下載紀錄。")}catch{setText("creativeStatus","裝置未能下載圖像，可使用系統截圖保留故事卡。")}};createStory();
 
 const toolsData=[["plan","任務規劃"],["search","搜尋資料"],["organize","整理資訊"],["verify","檢查證據"],["output","輸出成果"]], jobNames={trip:"校園科技參訪",report:"半導體簡報",event:"智慧機器人展示"};
@@ -879,7 +909,7 @@ function navigate(id,updateHash=true){
   if(tiltWait!==null){clearTimeout(tiltWait);tiltWait=null}
   setText("sensorStatus","體感已暫停，重新進入後可再次啟用。");
  }
- if(currentPanel==="creative"&&"speechSynthesis" in window)speechSynthesis.cancel();
+ if(currentPanel==="creative"&&voiceState!=="idle"){stopStory();setText("creativeStatus","語音已停止。")}
  if(currentPanel==="compute")stopRace();
  if(currentPanel==="robot"&&timer){clearInterval(timer);timer=null;drawBoard();setText("robotStatus","導航已暫停，可重新規劃路徑。")}
  if(currentPanel!==null&&window.interactReady)onLeavePanel(currentPanel);
