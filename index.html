@@ -1,4 +1,199 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#122a3a"><title>口袋科技實驗室｜電子與電腦科技</title><link rel="stylesheet" href="style.css"></head><body><header><div class="shell"><div class="eyebrow">淡江大學｜電子與電腦科技</div><h1>口袋科技實驗室</h1><p>用手機動手做十個科技實驗，探索晶片、人工智慧和智慧機器人。</p></div></header><main class="shell"><div id="openBar" class="open-bar" hidden><p id="openNote">要用體感或麥克風，請先獨立開啟。其他功能可直接在這裡操作。</p><button id="openAlone" class="primary">獨立開啟</button></div><nav aria-label="平台導覽"><button data-page="home" class="active">活動列表</button></nav><section id="home"><div class="home-head"><h2>每週科技實驗</h2><span class="progress" id="progressText">0 / 10 項已完成</span></div><div class="lesson-grid"><button class="lesson-card" data-page="logic"><div class="badge-line"><span class="week">第 02 週</span><span>3/2</span><span class="kind">實際電路模擬</span></div><h3>晶片邏輯與顯示科技</h3><p>操控邏輯閘、RGB 像素與 LCD／OLED 顯示原理，探索消費電子。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="compute"><div class="badge-line"><span class="week">第 03 週</span><span>3/9</span><span class="kind">運算模型</span></div><h3>CPU、GPU、NPU 運算探索</h3><p>改變平行運算條件，再為影像、AI 推論及一般工作分配處理器。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="iot"><div class="badge-line"><span class="week">第 04 週</span><span>3/16</span><span class="kind">規則模擬</span></div><h3>智慧家庭與行動通訊</h3><p>用拍手和搖晃觸發智慧家電規則，再模擬雲端／邊緣資料傳輸。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="learn"><div class="badge-line"><span class="week">第 05 週</span><span>3/23</span><span class="kind">實際分類演算法</span></div><h3>大數據與 AI 分類實驗</h3><p>調整資料量、類別比例與標籤品質，訓練模型並比較固定測試集準確率。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="webcraft"><div class="badge-line"><span class="week">第 06 週</span><span>3/30</span><span class="kind">網頁製作</span></div><h3>AI 網頁創作挑戰</h3><p>設計遊戲、產生提示詞，試玩或預覽 AI 回傳的 HTML。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="creative"><div class="badge-line"><span class="week">第 08 週</span><span>4/13</span><span class="kind">瀏覽器創作</span></div><h3>多模態創意工坊</h3><p>製作故事卡、語音與跨模態提示詞。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="agent"><div class="badge-line"><span class="week">第 11 週</span><span>5/4</span><span class="kind">流程模擬</span></div><h3>AI Agent 任務挑戰</h3><p>將多步驟工具卡排成工作流程並試著執行。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="robot"><div class="badge-line"><span class="week">第 12 週</span><span>5/11</span><span class="kind">實際搜尋演算法</span></div><h3>機器人迷宮</h3><p>用虛擬搖桿遙控機器人，再和最短路徑比較。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="sensor"><div class="badge-line"><span class="week">第 13 週</span><span>5/18</span><span class="kind">手機方向感測</span></div><h3>手機體感避障挑戰</h3><p>傾斜手機收集星星，再體驗訊號延遲與斷線下的遠端駕駛。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="detective"><div class="badge-line"><span class="week">第 14 週</span><span>5/25</span><span class="kind">查證情境模擬</span></div><h3>真假 AI 偵探</h3><p>採集來源、時間及佐證線索，提出可信度判斷。</p><span class="completion">進入活動 →</span></button></div><p class="notice">所有實驗皆可在本機網頁操作。裝置可能有不同的感測器或語音功能支援，體感實驗備有方向鍵操作。</p></section><section id="logic">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#122a3a"><title>口袋科技實驗室｜電子與電腦科技</title><style>
+  :root{color-scheme:light;--ink:#153043;--muted:#506a7a;--bg:#eef4f7;--card:#fff;--line:#d6e1e7;--teal:#14766d;--teal2:#d7f0ea;--blue:#235ca9;--orange:#c4552d;--shadow:0 8px 24px #14354c0c}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif}
+  button,select{font:inherit}
+  button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:650;cursor:pointer;min-height:44px}
+  button:hover{border-color:var(--teal)}
+  button:focus-visible,select:focus-visible{outline:3px solid #40bbaa;outline-offset:2px}
+  button.primary{color:white;background:var(--teal);border-color:var(--teal)}
+  button.selected{border-color:var(--teal);background:var(--teal2);color:#135950}
+  .shell{max-width:860px;margin:auto;padding:0 16px 28px}
+  header{background:#122a3a;color:white;padding:30px 0 22px;border-bottom:5px solid #33aaa0}
+  .eyebrow{font-size:13px;letter-spacing:1px;color:#a8d7d3}
+  h1{margin:6px 0 8px;font-size:clamp(25px,6vw,40px);line-height:1.22;font-weight:780}
+  header p{margin:0;color:#cce0e6;font-size:15px}
+  nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+  nav button{padding:10px 6px;line-height:1.35}
+  nav button.active{background:#122a3a;color:white;border-color:#122a3a}
+  nav .num{display:block;font-size:12px;opacity:.7;font-weight:500;margin-bottom:3px}
+  section{background:var(--card);padding:18px;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+  section[hidden]{display:none}
+  h2{font-size:22px;margin:0 0 8px}
+  .intro{color:var(--muted);margin:0 0 18px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .row > button{flex:1}
+  .label{display:block;font-size:14px;font-weight:700;margin:14px 0 7px}
+  .status{padding:11px 13px;background:#f0f7f5;border-left:4px solid var(--teal);border-radius:6px;margin:14px 0 0;min-height:46px}
+  .notice{font-size:14px;color:var(--muted);margin:10px 0 0}
+  .challenge{margin-top:18px;padding:14px;background:#f5f7fa;border-radius:12px}
+  .challenge strong{color:var(--blue)}
+  .circuit{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:8px;align-items:center;margin:18px 0}
+  .inputs{display:grid;gap:10px}
+  .input-switch{display:flex;align-items:center;justify-content:space-between;gap:4px;text-align:left}
+  .input-switch span:last-child{border-radius:100px;background:#dce5e9;padding:4px 9px}
+  .input-switch.on{border-color:var(--teal);background:var(--teal2)}
+  .input-switch.on span:last-child{background:var(--teal);color:white}
+  .gate{background:#e8f0fa;border:2px solid #93b5dc;padding:18px 5px;border-radius:14px;text-align:center;font-weight:800;font-size:23px}
+  .gate small{display:block;font-size:11px;font-weight:500;color:#355a8a}
+  .lamp{display:grid;place-items:center;gap:4px;text-align:center;font-weight:700;font-size:15px}
+  .bulb{width:54px;height:54px;border-radius:50%;background:#aebac0;border:5px solid #dfe6e9;transition:.2s}
+  .bulb.on{background:#ffcb42;border-color:#fff0ac;box-shadow:0 0 24px #ffd340a0}
+  select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:white}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:7px 0}
+  .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px;vertical-align:middle}
+  .blue{background:var(--blue)}.orange{background:var(--orange)}.gray{background:#334354}
+  .canvas-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fafcfd}
+  canvas{display:block;width:100%;height:auto;touch-action:manipulation;cursor:crosshair}
+  #classCount{font-weight:700;color:var(--teal)}
+  .robot-toolbar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .board{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;background:#e5eef2;padding:7px;border-radius:12px;margin:14px 0}
+  .cell{padding:0;min-height:0;aspect-ratio:1;border:1px solid #cddde4;border-radius:6px;background:white;display:grid;place-items:center;font-size:clamp(10px,3.2vw,22px);font-weight:800;position:relative}
+  .cell.wall{background:#344e61;color:white;border-color:#344e61}
+  .cell.path{background:#bce8dc;border-color:#77bfae}
+  .cell.robot{background:#235ca9;color:white;border-color:#235ca9}
+  .cell.goal{background:#f4d374;color:#62470a;border-color:#e5b948}
+  .cell.start{box-shadow:inset 0 0 0 2px #808d99}
+  .controls{display:grid;grid-template-columns:repeat(3, minmax(0,65px));gap:6px;justify-content:center;margin:12px 0}
+  .controls button{width:100%;padding:8px;font-size:22px}
+  .controls .blank{visibility:hidden}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin:22px 0 4px}
+  @media (max-width:390px){section{padding:14px}.shell{padding-left:11px;padding-right:11px}.circuit{gap:4px}.input-switch{padding:8px}.gate{font-size:19px}}
+
+.shell{max-width:940px} header .shell{padding-bottom:0}
+header{padding:26px 0} header .eyebrow{font-weight:700}
+header h1{margin:8px 0 10px}
+nav{grid-template-columns:repeat(2,1fr);max-width:440px;margin:16px 0}
+main section{margin-bottom:18px}
+main section#home{padding:0;border:0;background:transparent;box-shadow:none}
+.home-head{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.home-head h2{margin:0}.home-head .progress{font-size:14px;font-weight:700;color:var(--teal);border:1px solid #b8d5cf;background:#eff9f7;padding:7px 11px;border-radius:20px}
+.lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lesson-card{min-height:162px;display:flex;flex-direction:column;gap:8px;text-align:left;padding:15px;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);background:white}
+.lesson-card:hover{border-color:var(--teal);transform:translateY(-1px)}
+.lesson-card .badge-line{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.lesson-card .week{color:#fff;background:#23546a;border-radius:5px;padding:3px 7px;font-weight:800}
+.lesson-card .kind{color:#506a7a;font-size:12px;margin-left:auto;white-space:nowrap}
+.lesson-card h3{font-size:19px;color:var(--ink);margin:0}
+.lesson-card p{color:var(--muted);font-size:14px;margin:0;font-weight:400}
+.lesson-card .completion{color:var(--teal);font-size:13px;margin-top:auto;padding-top:6px}
+.lesson-card.done-card{border-color:#8ac6b5;background:#f4fcf9}
+.controls-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.controls-grid label,.rule-line label{font-size:14px;font-weight:700;border:1px solid var(--line);border-radius:10px;padding:10px;background:#f8fbfc;display:block}
+.controls-grid strong{float:right;color:var(--teal)}
+input,textarea,select{max-width:100%;color:var(--ink);font:inherit;border:1px solid var(--line);border-radius:8px;padding:9px;background:white}
+input[type="range"]{accent-color:var(--teal);width:100%;padding:7px 0;margin:8px 0 0}
+input[type="checkbox"]{width:21px;height:21px;accent-color:var(--teal);vertical-align:middle;margin-right:8px}
+input[type="text"],input[type="number"],input[type="url"],select,textarea{width:100%;box-sizing:border-box}
+.controls-grid input:not([type="checkbox"]){margin-top:6px}
+textarea{resize:vertical;display:block;min-height:72px}
+.inline-control{display:flex!important;align-items:center}
+.label+textarea{margin-bottom:10px}
+.spread{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0;font-size:14px}
+.race{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:16px 0}
+.bar{height:12px;border-radius:25px;background:#dfebef;overflow:hidden;margin-bottom:10px}
+.bar span{background:var(--teal);display:block;width:0;height:100%;transition:width .09s}
+.task-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}
+.task-grid i{aspect-ratio:1.3;background:#e3eaef;border-radius:3px}
+.task-grid .done{background:#3d9d91}
+.device-house{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}
+.device-house div{border:1px solid var(--line);border-radius:12px;background:#e9eff2;padding:12px 8px;text-align:center}
+.device-house b{display:block;color:#627485;margin-top:4px}
+.device-house div.on{border-color:#62b9a4;background:#d8f1e9}.device-house div.on b{color:#146a57}
+.rule-line{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}.rule-line label{padding:7px;font-size:12px}.rule-line select,.rule-line input{padding:6px}
+.plain-list{padding:0;list-style:none}.plain-list li{display:flex;align-items:center;justify-content:space-between;padding:8px;border-bottom:1px solid var(--line);font-size:14px}.plain-list button{min-height:35px;padding:6px 9px;font-size:13px}
+iframe{width:100%;height:365px;border:1px solid var(--line);border-radius:12px;background:#f5f8fa;margin-top:12px}
+.story{padding:12px;border-left:3px solid var(--teal);background:#f4f8fa}
+.tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.workflow{padding-left:28px;margin:0 0 14px}
+.workflow li{padding:8px;border-bottom:1px solid var(--line)}
+.workflow li span{float:right}.workflow li button{font-size:14px;padding:3px 8px;min-height:32px;margin-left:3px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.log{margin-top:12px;background:#132c3b;color:#d8e8e9;border-radius:10px;padding:4px 12px}.log:empty{display:none}.log p{margin:9px 0;font-size:14px}.log .pass{color:#9ee3cb}.log .warn{color:#ffcd93}
+.case-card{background:#f6f8fc;border-left:4px solid var(--blue);padding:13px 15px;border-radius:9px;margin:13px 0}.case-card h3{margin:5px 0}.case-card p{margin:6px 0}.case-tag{font-size:12px;color:var(--muted)}
+.evidence{padding:8px 0}.evidence p{background:#eaf3f7;padding:10px;border-radius:8px;margin:7px 0;font-size:14px}
+.record{border:1px solid var(--line);border-radius:14px;padding:15px;background:white;margin-top:18px}.record h3{margin:0 0 6px}.record p{margin:0 0 12px;color:var(--muted);font-size:14px}.record .row{margin-top:10px}
+
+
+
+[hidden]{display:none!important}
+@media(max-width:560px){.lesson-grid{grid-template-columns:1fr}.lesson-card{min-height:140px}.controls-grid{grid-template-columns:1fr}.rule-line{grid-template-columns:repeat(2,1fr)}.race{gap:8px}.tool-grid{gap:5px}.workflow li{overflow:auto}.lesson-card .kind{font-size:11px}}
+
+.extension{margin-top:22px;padding-top:18px;border-top:2px solid #d6e1e7}.extension h3{margin:0 0 9px;font-size:19px}.extension h3+.notice{margin:0 0 13px}
+.screen-demo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.color-preview{min-height:152px;display:grid;align-content:center;justify-items:center;gap:12px;border:1px solid #b9cbd2;border-radius:12px;padding:14px;transition:background .12s}.subpixels{display:flex;gap:5px;background:#182537;padding:7px;border-radius:9px}.subpixels i{width:18px;height:38px;border-radius:3px;border:1px solid #ffffff55}.panel-model{min-height:152px;border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;justify-content:center;gap:8px}.panel-pixel,.backlight{text-align:center;padding:6px;border-radius:5px;font-size:14px}.backlight{background:#f6e6a7;color:#514413}.panel-model p{margin:0;font-size:13px;color:var(--muted)}
+.chip-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.chip-pick button{font-weight:800;color:#1b4c76;padding:9px 4px}.chip-pick small{display:block;font-weight:400;color:#506a7a;font-size:12px}
+.network-path{display:flex;align-items:center;justify-content:space-around;gap:5px;padding:13px 8px;background:#edf5f7;border:1px solid var(--line);border-radius:12px;margin-top:10px;text-align:center}.network-path span{background:#fff;border:1px solid #cbdbe3;border-radius:9px;padding:12px 6px;flex:1;font-size:14px;font-weight:700}.network-path i{font-style:normal;color:#14766d}
+@media(max-width:390px){.screen-demo{grid-template-columns:1fr}.network-path span{font-size:12px}}
+
+/* Narrow touch screens: allow controls to wrap without horizontal scrolling. */
+.row{gap:8px}
+.row>button{flex:1 1 116px;min-width:0;overflow-wrap:anywhere}
+.circuit{grid-template-columns:repeat(3,minmax(0,1fr))}
+.inputs,.gate,.lamp{min-width:0}
+.input-switch{padding:10px 8px}
+.gate{overflow-wrap:anywhere}
+.controls-grid label,.rule-line label,.tool-grid button,.chip-pick button{min-width:0}
+input:not([type="range"]):not([type="checkbox"]),select,textarea{font-size:16px}
+.workflow li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;overflow:visible}
+.workflow li span{float:none;display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.workflow li button{min-height:42px;min-width:42px;margin:0;padding:5px 8px}
+.controls button[data-dir],.controls button[data-sense]{touch-action:none}
+
+
+@media (max-width:560px){
+ .workflow li{gap:5px}
+ .workflow li span{margin-left:0}
+ .rule-line select,.rule-line input{font-size:16px}
+}
+@media (max-width:360px){
+ .shell{padding-left:9px;padding-right:9px}
+ section{padding:12px}
+ .circuit{gap:5px}
+ .gate{padding:15px 3px;font-size:18px}
+ .input-switch{padding:8px 5px}
+ .input-switch span:last-child{padding:3px 7px}
+ .board{gap:3px;padding:5px;margin-left:-3px;margin-right:-3px}
+ .cell{border-radius:4px}
+ .chip-pick{gap:5px}
+}
+
+[hidden]{display:none!important}
+.open-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff6dc;border:1px solid #e8cf86;border-radius:12px;padding:10px 14px;margin-top:14px}
+.open-bar p{margin:0;font-size:14px;flex:1 1 210px}
+.room{position:relative;height:190px;border-radius:14px;background:#1d2b3a;overflow:hidden;transition:background .25s;margin:12px 0;color:#e8f1f5}
+.room.lit{background:#fbe7a8;color:#3b3212}
+.room .r-lamp{position:absolute;left:50%;top:0;width:4px;height:42px;background:#8796a3;margin-left:-2px}
+.room .r-lamp::after{content:"";position:absolute;left:-20px;top:40px;width:44px;height:24px;border-radius:24px 24px 4px 4px;background:#5d6c79}
+.room.lit .r-lamp::after{background:#ffc928;box-shadow:0 12px 44px 12px #ffd85a}
+.room .r-fan{position:absolute;left:34px;top:66px;width:64px;height:64px;border-radius:50%;background:conic-gradient(#9db7c8 0 45deg,transparent 45deg 120deg,#9db7c8 120deg 165deg,transparent 165deg 240deg,#9db7c8 240deg 285deg,transparent 285deg);border:3px solid #9db7c8}
+.room .spin{animation:spin .5s linear infinite}
+.room .r-alarm{position:absolute;right:40px;top:78px;width:44px;height:44px;border-radius:50%;background:#6b7a86}
+.room.alarm .r-alarm{background:#e2382c;animation:blink .35s alternate infinite}
+.room p{position:absolute;bottom:8px;left:0;right:0;margin:0;text-align:center;font-weight:700;font-size:15px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{to{box-shadow:0 0 34px 10px #ff4e40}}
+.hit{animation:hit .25s}
+@keyframes hit{25%{transform:translateX(-7px);box-shadow:0 0 0 4px #e2382c}75%{transform:translateX(7px)}}
+.score{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.score div{background:#f0f4f7;border-radius:10px;padding:8px;text-align:center;font-size:13px;color:var(--muted)}
+.score b{display:block;font-size:19px;color:var(--ink);font-variant-numeric:tabular-nums}
+.stick{width:150px;height:150px;border-radius:50%;background:#e2ebf0;border:3px solid #b9cbd6;margin:14px auto;position:relative;touch-action:none;user-select:none;-webkit-user-select:none}
+.stick i{position:absolute;left:43px;top:43px;width:58px;height:58px;border-radius:50%;background:var(--blue);pointer-events:none}
+.drive-wrap{max-width:360px;margin:12px auto}
+#driveCanvas{touch-action:none;border-radius:12px}
+.steer-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:360px;margin:0 auto}
+.steer-row button{font-size:20px;min-height:56px;touch-action:none;user-select:none;-webkit-user-select:none}
+.needles{max-width:360px;margin:10px auto;display:grid;gap:8px;font-size:13px}
+.needles div{position:relative;height:14px;background:#e4ecf1;border-radius:8px;margin:0 8px}
+.needles i{position:absolute;top:-3px;width:10px;height:20px;border-radius:4px;margin-left:-5px;background:var(--teal)}
+.needles i.ex{background:var(--orange)}
+.drive-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+.drive-table th,.drive-table td{border-bottom:1px solid var(--line);padding:8px 4px;text-align:left}
+@media (prefers-reduced-motion:reduce){.hit,.room .spin,.room.alarm .r-alarm{animation:none}}
+
+nav{grid-template-columns:1fr!important}
+.notice,.status,.story{overflow-wrap:anywhere}
+</style></head><body><header><div class="shell"><div class="eyebrow">淡江大學｜電子與電腦科技</div><h1>口袋科技實驗室</h1><p>用手機動手做十個科技實驗，探索晶片、人工智慧和智慧機器人。</p></div></header><main class="shell"><div id="openBar" class="open-bar" hidden><p id="openNote">要用體感或麥克風，請先獨立開啟。其他功能可直接在這裡操作。</p><button id="openAlone" class="primary">獨立開啟</button></div><nav aria-label="平台導覽"><button data-page="home" class="active">活動列表</button></nav><section id="home"><div class="home-head"><h2>每週科技實驗</h2><span class="progress" id="progressText">0 / 10 項已完成</span></div><div class="lesson-grid"><button class="lesson-card" data-page="logic"><div class="badge-line"><span class="week">第 02 週</span><span>3/2</span><span class="kind">實際電路模擬</span></div><h3>晶片邏輯與顯示科技</h3><p>操控邏輯閘、RGB 像素與 LCD／OLED 顯示原理，探索消費電子。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="compute"><div class="badge-line"><span class="week">第 03 週</span><span>3/9</span><span class="kind">運算模型</span></div><h3>CPU、GPU、NPU 運算探索</h3><p>改變平行運算條件，再為影像、AI 推論及一般工作分配處理器。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="iot"><div class="badge-line"><span class="week">第 04 週</span><span>3/16</span><span class="kind">規則模擬</span></div><h3>智慧家庭與行動通訊</h3><p>用拍手和搖晃觸發智慧家電規則，再模擬雲端／邊緣資料傳輸。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="learn"><div class="badge-line"><span class="week">第 05 週</span><span>3/23</span><span class="kind">實際分類演算法</span></div><h3>大數據與 AI 分類實驗</h3><p>調整資料量、類別比例與標籤品質，訓練模型並比較固定測試集準確率。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="webcraft"><div class="badge-line"><span class="week">第 06 週</span><span>3/30</span><span class="kind">網頁製作</span></div><h3>AI 網頁創作挑戰</h3><p>設計遊戲、產生提示詞，試玩或預覽 AI 回傳的 HTML。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="creative"><div class="badge-line"><span class="week">第 08 週</span><span>4/13</span><span class="kind">瀏覽器創作</span></div><h3>多模態創意工坊</h3><p>製作故事卡、語音與跨模態提示詞。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="agent"><div class="badge-line"><span class="week">第 11 週</span><span>5/4</span><span class="kind">流程模擬</span></div><h3>AI Agent 任務挑戰</h3><p>將多步驟工具卡排成工作流程並試著執行。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="robot"><div class="badge-line"><span class="week">第 12 週</span><span>5/11</span><span class="kind">實際搜尋演算法</span></div><h3>機器人迷宮</h3><p>用虛擬搖桿遙控機器人，再和最短路徑比較。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="sensor"><div class="badge-line"><span class="week">第 13 週</span><span>5/18</span><span class="kind">手機方向感測</span></div><h3>手機體感避障挑戰</h3><p>傾斜手機收集星星，再體驗訊號延遲與斷線下的遠端駕駛。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="detective"><div class="badge-line"><span class="week">第 14 週</span><span>5/25</span><span class="kind">查證情境模擬</span></div><h3>真假 AI 偵探</h3><p>採集來源、時間及佐證線索，提出可信度判斷。</p><span class="completion">進入活動 →</span></button></div><p class="notice">所有實驗皆可在本機網頁操作。裝置可能有不同的感測器或語音功能支援，體感實驗備有方向鍵操作。</p></section><section id="logic">
   <h2>晶片裡的邏輯開關</h2>
   <p class="intro">選擇邏輯閘，再切換 A、B 訊號。觀察輸出以及燈泡變化。</p>
   <label class="label" for="gateSelect">選擇邏輯閘</label>
@@ -128,4 +323,765 @@
   <div class="status" id="robotStatus" aria-live="polite">手動步數 0。先試著移動，或自行設置障礙物。</div>
   <p class="notice">此網頁採用廣度優先搜尋（BFS），在每步成本相同的格子內尋找最少步數的路徑。</p>
   <div class="challenge"><strong>動手挑戰</strong><br>用搖桿遙控機器人抵達目標，記下時間與碰撞次數，再和自動導航的步數比較。接著設計一張迷宮讓機器人仍能抵達目標。再封住所有通路，觀察程式如何回報無法抵達。</div>
-</section><aside class="record" id="lessonRecord" hidden><h3 id="recordTitle">學習紀錄</h3><p>完成挑戰後，寫下你做了什麼、改變了哪些條件以及觀察到的結果。</p><textarea id="reflection" rows="3" placeholder="我的操作與觀察…"></textarea><div class="row"><button id="copyRecord">複製學習紀錄</button><button id="markComplete" class="primary">標記完成</button><button data-page="home">返回活動列表</button></div><p class="notice" id="recordStatus"></p></aside><footer>115 學年度第 2 學期｜手機互動教材平台</footer></main><script src="core.js"></script><script src="activities.js"></script><script src="foundations.js"></script><script src="platform.js"></script><script src="interact.js"></script></body></html>
+</section><aside class="record" id="lessonRecord" hidden><h3 id="recordTitle">學習紀錄</h3><p>完成挑戰後，寫下你做了什麼、改變了哪些條件以及觀察到的結果。</p><textarea id="reflection" rows="3" placeholder="我的操作與觀察…"></textarea><div class="row"><button id="copyRecord">複製學習紀錄</button><button id="markComplete" class="primary">標記完成</button><button data-page="home">返回活動列表</button></div><p class="notice" id="recordStatus"></p></aside><footer>115 學年度第 2 學期｜手機互動教材平台</footer></main><script>const LESSONS=[["02","3/2","logic","晶片邏輯與顯示科技","消費性電子、半導體與顯示技術","操控邏輯閘、RGB 像素與 LCD／OLED 顯示原理，探索消費電子。","實際電路模擬"],["03","3/9","compute","CPU、GPU、NPU 運算探索","電腦科技演進與處理器架構","改變平行運算條件，再為影像、AI 推論及一般工作分配處理器。","運算模型"],["04","3/16","iot","智慧家庭與行動通訊","電腦網路、行動通訊、雲端及物聯網","用拍手和搖晃觸發智慧家電規則，再模擬雲端／邊緣資料傳輸。","規則模擬"],["05","3/23","learn","大數據與 AI 分類實驗","大數據、人工智慧與機器學習","調整資料量、類別比例與標籤品質，訓練模型並比較固定測試集準確率。","實際分類演算法"],["06","3/30","webcraft","AI 網頁創作挑戰","提示詞與互動網頁","設計遊戲、產生提示詞，試玩或預覽 AI 回傳的 HTML。","網頁製作"],["08","4/13","creative","多模態創意工坊","文字、視覺與語音","製作故事卡、語音與跨模態提示詞。","瀏覽器創作"],["11","5/4","agent","AI Agent 任務挑戰","工作流程與任務規劃","將多步驟工具卡排成工作流程並試著執行。","流程模擬"],["12","5/11","robot","機器人迷宮","實體 AI 與導航","用虛擬搖桿遙控機器人，再和最短路徑比較。","實際搜尋演算法"],["13","5/18","sensor","手機體感避障挑戰","方向感測與運動控制","傾斜手機收集星星，再體驗訊號延遲與斷線下的遠端駕駛。","手機方向感測"],["14","5/25","detective","真假 AI 偵探","查證與科技倫理","採集來源、時間及佐證線索，提出可信度判斷。","查證情境模擬"]];
+
+const byId=id=>document.getElementById(id);
+
+let bitA=0,bitB=0;
+function drawLogic(){
+  const gate=byId("gateSelect").value;
+  const value=gate==="AND"?(bitA&bitB):gate==="OR"?(bitA|bitB):gate==="XOR"?(bitA^bitB):(1-(bitA&bitB));
+  [["inputA",bitA],["inputB",bitB]].forEach(([id,bit])=>{
+    const button=byId(id);button.classList.toggle("on",Boolean(bit));button.lastElementChild.textContent=bit;
+    button.setAttribute("aria-pressed",String(Boolean(bit)));
+  });
+  byId("gateName").firstChild.nodeValue=gate;
+  byId("bulb").classList.toggle("on",Boolean(value));
+  byId("outputLabel").textContent="輸出 "+value;
+  byId("logicStatus").textContent="A = "+bitA+"，B = "+bitB+"。"+gate+" 的輸出為 "+value+"，燈泡"+(value?"亮起。":"熄滅。");
+}
+byId("inputA").onclick=()=>{bitA=1-bitA;drawLogic()};
+byId("inputB").onclick=()=>{bitB=1-bitB;drawLogic()};
+byId("gateSelect").onchange=drawLogic;drawLogic();
+
+const canvas=byId("dataset"), ctx=canvas.getContext("2d");
+const colors=["#235ca9","#c4552d"], fills=["#e4effe","#fcebe2"];
+let samples=[], model=null, testing=null, mode=0;
+function clearDataStats(){const stats=byId("dataStats");if(stats)stats.textContent="樣本已更新，請重新訓練以取得測試集結果。";}
+function setMode(next){
+  mode=next;
+  [["modeBlue",0],["modeOrange",1],["modeTest",2]].forEach(([id,val])=>byId(id).classList.toggle("selected",val===next));
+}
+byId("modeBlue").onclick=()=>setMode(0);
+byId("modeOrange").onclick=()=>setMode(1);
+byId("modeTest").onclick=()=>setMode(2);
+function dist(x,y,p){return (x-p.x)**2+(y-p.y)**2}
+function predict(x,y){return dist(x,y,model[0])<=dist(x,y,model[1])?0:1}
+function redraw(){
+  const w=canvas.width,h=canvas.height;
+  ctx.fillStyle="#fbfdfe";ctx.fillRect(0,0,w,h);
+  if(model){
+    for(let y=0;y<h;y+=8){for(let x=0;x<w;x+=8){ctx.fillStyle=fills[predict(x+4,y+4)];ctx.fillRect(x,y,8,8)}}
+  }
+  ctx.strokeStyle="#cbdce5";ctx.lineWidth=1;
+  for(let x=0;x<w;x+=66){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
+  for(let y=0;y<h;y+=44){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+  for(const point of samples){
+    ctx.fillStyle=colors[point.kind];ctx.beginPath();ctx.arc(point.x,point.y,9,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle="white";ctx.lineWidth=2;ctx.stroke();
+  }
+  if(model){
+    model.forEach((p,i)=>{ctx.strokeStyle=colors[i];ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(p.x-9,p.y);ctx.lineTo(p.x+9,p.y);ctx.moveTo(p.x,p.y-9);ctx.lineTo(p.x,p.y+9);ctx.stroke()})
+  }
+  if(testing){
+    ctx.fillStyle="#22303b";ctx.beginPath();ctx.arc(testing.x,testing.y,10,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle="white";ctx.lineWidth=3;ctx.stroke();
+  }
+  byId("classCount").textContent="藍色 "+samples.filter(p=>p.kind===0).length+" 筆｜橘色 "+samples.filter(p=>p.kind===1).length+" 筆";
+}
+canvas.addEventListener("click",event=>{
+  const r=canvas.getBoundingClientRect(); const x=(event.clientX-r.left)*canvas.width/r.width; const y=(event.clientY-r.top)*canvas.height/r.height;
+  if(mode===2){
+    if(!model){byId("aiStatus").textContent="請先訓練模型。";return}
+    testing={x,y};
+    const label=predict(x,y);
+    byId("aiStatus").textContent="AI 預測為"+(label===0?"藍色":"橘色")+"類別。測試點較接近該類別的質心。";
+  }else{
+    samples.push({x,y,kind:mode}); model=null; testing=null;clearDataStats();
+    byId("aiStatus").textContent="已加入樣本。更新資料後需重新訓練模型。";
+  }
+  redraw();
+});
+byId("train").onclick=()=>{
+  const groups=[samples.filter(p=>p.kind===0),samples.filter(p=>p.kind===1)];
+  if(groups.some(group=>group.length===0)){byId("aiStatus").textContent="每個類別至少需要一筆樣本。";return}
+  model=groups.map(group=>({x:group.reduce((sum,p)=>sum+p.x,0)/group.length,y:group.reduce((sum,p)=>sum+p.y,0)/group.length}));
+  testing=null;setMode(2);redraw();byId("aiStatus").textContent="訓練完成。點選平面任意位置，試試模型的分類結果。";
+};
+byId("example").onclick=()=>{
+  samples=[{x:145,y:130,kind:0},{x:205,y:190,kind:0},{x:120,y:245,kind:0},{x:515,y:110,kind:1},{x:470,y:230,kind:1},{x:560,y:285,kind:1}];
+  model=null;testing=null;clearDataStats();redraw();setMode(0);byId("aiStatus").textContent="已載入兩群範例資料。可繼續新增樣本或開始訓練。";
+};
+byId("resetAI").onclick=()=>{samples=[];model=null;testing=null;clearDataStats();setMode(0);redraw();byId("aiStatus").textContent="資料已清除。"};
+redraw();
+
+const size=8,start=0,goal=63,original=[9,10,11,12,20,28,36,37,38,46,54];
+let walls=new Set(original),position=start,path=[],steps=0,timer=null;
+const board=byId("board");
+const buttons=[];
+for(let i=0;i<size*size;i++){
+  const cell=document.createElement("button");cell.className="cell";
+  cell.setAttribute("aria-label","第 "+(Math.floor(i/size)+1)+" 列，第 "+(i%size+1)+" 欄");
+  cell.onclick=()=>{
+    if(timer||i===position||i===goal||i===start)return;
+    walls.has(i)?walls.delete(i):walls.add(i); path=[];if(window.interactReady)robotHook("edit");drawBoard();
+    byId("robotStatus").textContent="已更新障礙物，可重新規劃路徑。";
+  };
+  board.appendChild(cell);buttons.push(cell);
+}
+function drawBoard(){
+  buttons.forEach((cell,i)=>{
+    cell.className="cell"+(walls.has(i)?" wall":"")+(path.includes(i)?" path":"")+(i===position?" robot":"")+(i===goal?" goal":"")+(i===start?" start":"");
+    cell.textContent=i===position?"R":i===goal?"★":walls.has(i)?"×":path.includes(i)?"·":"";
+    cell.disabled=Boolean(timer);
+  });
+}
+function neighbor(p,dr,dc){
+  const r=Math.floor(p/size)+dr,c=p%size+dc;
+  if(r<0||r>=size||c<0||c>=size)return -1;
+  return r*size+c;
+}
+function route(){
+  const queue=[position], previous=new Map([[position,-1]]);
+  for(let head=0;head<queue.length;head++){
+    const p=queue[head];
+    if(p===goal){
+      const result=[];let current=goal;
+      while(current!==position){result.push(current);current=previous.get(current)}
+      return result.reverse();
+    }
+    [[-1,0],[1,0],[0,-1],[0,1]].forEach(([dr,dc])=>{
+      const next=neighbor(p,dr,dc);
+      if(next>=0&&!walls.has(next)&&!previous.has(next)){previous.set(next,p);queue.push(next)}
+    });
+  }
+  return null;
+}
+function updateRoute(){
+  const result=route();
+  path=result||[];drawBoard();
+  byId("robotStatus").textContent=result===null?"找不到可抵達目標的路徑，試著移除障礙。":"路徑已規劃，最少需要 "+result.length+" 步。";
+  return result;
+}
+function manualMove(dr,dc){
+  if(timer||position===goal)return;
+  const next=neighbor(position,dr,dc);
+  if(next<0||walls.has(next)){byId("robotStatus").textContent="碰到邊界或障礙物！請換個方向。";if(window.interactReady)robotHook("hit");return}
+  position=next;steps++;path=[];drawBoard();
+  byId("robotStatus").textContent=position===goal?"抵達目標！總步數 "+steps+"。":"已移動 "+steps+" 步。";
+  if(window.interactReady)robotHook("move");
+}
+document.querySelectorAll("[data-dir]").forEach(button=>button.onclick=()=>{
+  if(window.interactReady)wakeAudio();
+  const [dr,dc]=button.dataset.dir.split(",").map(Number);manualMove(dr,dc);
+});
+byId("plan").onclick=()=>{if(!timer)updateRoute()};
+byId("auto").onclick=()=>{
+  if(timer)return;
+  const result=updateRoute();
+  if(result===null||result.length===0)return;
+  if(window.interactReady)robotHook("auto");
+  let index=0;
+  timer=setInterval(()=>{
+    position=result[index++];steps++;path=result.slice(index);drawBoard();
+    if(index===result.length){clearInterval(timer);timer=null;drawBoard();byId("robotStatus").textContent="自動導航完成！累計移動 "+steps+" 步。";}
+    else byId("robotStatus").textContent="自動導航中，剩餘 "+path.length+" 步。";
+  },170);
+  drawBoard();
+};
+byId("resetRobot").onclick=()=>{
+  if(timer){clearInterval(timer);timer=null}
+  walls=new Set(original);position=start;path=[];steps=0;if(window.interactReady)robotHook("reset");drawBoard();
+  byId("robotStatus").textContent="已重設場景。手動步數 0。";
+};
+drawBoard();
+
+
+const value=id=>byId(id).value;
+const numeric=id=>Number(value(id));
+const setText=(id,message)=>{byId(id).textContent=message};
+const resetters={};
+let raceTimer=null;
+function raceConfig(){return{tasks:numeric("taskCount"),lanes:numeric("laneCount"),overhead:numeric("overhead")}}
+function raceModel(tasks,lanes,overhead){return{cpu:Math.ceil(tasks/2),gpu:Math.ceil(tasks/lanes)+overhead}}
+function taskDots(container,total,done){
+ if(container.children.length!==total){
+  container.replaceChildren();
+  for(let i=0;i<total;i++)container.append(document.createElement("i"));
+ }
+ Array.from(container.children).forEach((marker,i)=>marker.classList.toggle("done",i<done));
+}
+function raceDraw(t=0){
+ const {tasks,lanes,overhead}=raceConfig();
+ setText("taskVal",tasks);setText("laneVal",lanes);setText("overheadVal",overhead);
+ const cpuDone=Math.min(tasks,t*2),gpuDone=Math.min(tasks,Math.max(0,t-overhead)*lanes);
+ byId("cpuBar").style.width=(cpuDone/tasks*100)+"%";byId("gpuBar").style.width=(gpuDone/tasks*100)+"%";
+ setText("cpuTime",cpuDone+"/"+tasks);setText("gpuTime",gpuDone+"/"+tasks);
+ taskDots(byId("cpuDots"),tasks,cpuDone);taskDots(byId("gpuDots"),tasks,gpuDone);
+}
+function stopRace(){if(raceTimer!==null){clearInterval(raceTimer);raceTimer=null}}
+["taskCount","laneCount","overhead"].forEach(id=>byId(id).oninput=()=>{stopRace();raceDraw();setText("raceResult","參數已更新。")});
+byId("raceStart").onclick=()=>{
+ stopRace();const {tasks,lanes,overhead}=raceConfig();const {cpu,gpu}=raceModel(tasks,lanes,overhead);
+ let ticks=0;raceDraw();setText("raceResult","競速進行中…");
+ raceTimer=setInterval(()=>{ticks++;raceDraw(ticks);if(ticks>=Math.max(cpu,gpu)){stopRace();setText("raceResult","CPU "+cpu+" 單位時間，GPU "+gpu+" 單位時間。"+(cpu===gpu?"完成時間相同。":cpu>gpu?"GPU 約快 "+(cpu/gpu).toFixed(1)+" 倍。":"CPU 約快 "+(gpu/cpu).toFixed(1)+" 倍。"))}},55);
+};
+byId("raceReset").onclick=()=>{stopRace();byId("taskCount").value=48;byId("laneCount").value=8;byId("overhead").value=2;raceDraw();setText("raceResult","已重設參數。")};raceDraw();
+
+let rules=[];
+const sensorNames={temp:"溫度",lux:"亮度",motion:"移動"},deviceNames={fan:"風扇",lamp:"照明",alarm:"警報"},compareNames={gt:">",lt:"<",eq:"="};
+function checkRule(rule,state){const x=state[rule.sensor];return rule.compare==="gt"?x>rule.threshold:rule.compare==="lt"?x<rule.threshold:x===rule.threshold}
+function smartState(rules,sensors){const output={fan:false,lamp:false,alarm:false};rules.forEach(rule=>{if(checkRule(rule,sensors))output[rule.device]=true});return output}
+function updateIoT(){
+ const state={temp:numeric("temp"),lux:numeric("lux"),motion:byId("motion").checked?1:0};const output=smartState(rules,state);if(window.interactReady)iotAdjust(output);
+ setText("tempVal",state.temp+"°C");setText("luxVal",state.lux+"%");
+ Object.entries(output).forEach(([device,on])=>{const badge=byId(device+"Badge");badge.classList.toggle("on",on);badge.querySelector("b").textContent=on?"ON":"OFF"});
+ const list=byId("ruleList");list.replaceChildren();
+ rules.forEach((rule,index)=>{const item=document.createElement("li");item.textContent=sensorNames[rule.sensor]+" "+compareNames[rule.compare]+" "+rule.threshold+" → "+deviceNames[rule.device];const remove=document.createElement("button");remove.textContent="移除";remove.onclick=()=>{rules.splice(index,1);updateIoT()};item.append(remove);list.append(item)});
+ setText("iotStatus",rules.length?"已設置 "+rules.length+" 條規則，目前開啟 "+Object.values(output).filter(Boolean).length+" 種設備。":"目前沒有自動化規則。");
+ if(window.interactReady)iotHook(state,output);
+}
+["temp","lux","motion"].forEach(id=>byId(id).oninput=updateIoT);
+byId("ruleSensor").onchange=()=>{const motion=value("ruleSensor")==="motion";byId("ruleCompare").value=motion?"eq":"gt";byId("ruleValue").value=motion?1:28};
+byId("addRule").onclick=()=>{
+ const sensor=value("ruleSensor"), rawThreshold=value("ruleValue").trim(), threshold=Number(rawThreshold), valid=rawThreshold!==""&&Number.isFinite(threshold)&&(sensor==="motion"?(threshold===0||threshold===1):sensor==="temp"?threshold>=-20&&threshold<=60:threshold>=0&&threshold<=100);
+ if(!valid){setText("iotStatus","請輸入合理門檻。移動感測使用 0 或 1，亮度是 0～100%。");return}
+ if(rules.length>=12){setText("iotStatus","最多可加入 12 條規則。");return}
+ rules.push({sensor,threshold,compare:value("ruleCompare"),device:value("ruleDevice")});updateIoT()
+};
+byId("presets").onclick=()=>{rules=[{sensor:"temp",compare:"gt",threshold:28,device:"fan"},{sensor:"lux",compare:"lt",threshold:35,device:"lamp"},{sensor:"motion",compare:"eq",threshold:1,device:"alarm"}];updateIoT()};
+byId("clearRules").onclick=()=>{rules=[];updateIoT()};updateIoT();
+
+async function copyText(text,status){
+ try{
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   await navigator.clipboard.writeText(text);
+   setText(status,"已複製，可以貼到 iClass、Google 表單或指定 AI 工具。");
+   return;
+  }
+ }catch{}
+ const field=document.createElement("textarea");
+ field.value=text;field.setAttribute("readonly","");field.style.position="fixed";field.style.left="-9999px";
+ document.body.append(field);
+ let copied=false;
+ try{field.select();field.setSelectionRange(0,text.length);copied=Boolean(document.execCommand&&document.execCommand("copy"))}catch{}finally{field.remove()}
+ setText(status,copied?"已複製。":"瀏覽器未允許自動複製，請手動選取文字。");
+}
+function downloadImage(dataURL,filename){
+ const anchor=document.createElement("a");anchor.href=dataURL;anchor.download=filename;anchor.style.display="none";
+ document.body.append(anchor);anchor.click();anchor.remove();
+}
+const gameNames={reaction:"反應力點擊挑戰",memory:"翻牌記憶配對",math:"心算競速"}, themes={ocean:"#1469bf",forest:"#16836b",sunset:"#c36026"},styles={ocean:"海洋藍",forest:"森林綠",sunset:"夕陽橘"},difficulty={easy:"簡單",medium:"中等",hard:"困難"};
+function makeWebPrompt(){
+ const prompt="請製作一個單檔 HTML 手機互動遊戲，主題為「"+gameNames[value("gameTheme")]+"」，難度為"+difficulty[value("gameDiff")]+"，視覺採"+styles[value("gameStyle")]+"。"+(value("gameIdea").trim()?"創意要求："+value("gameIdea").trim()+"。":"")+"須有觸控友善的操作、清楚的規則、即時分數、重新開始按鈕。只使用 HTML、CSS、JavaScript，不依賴外部套件，請直接提供完整 HTML。";
+ byId("webPrompt").value=prompt;setText("webStatus","完整提示詞已建立。");
+}
+function builtinGame(theme,diff,color){
+ const duration=diff==="easy"?30:diff==="medium"?20:12;
+ const accent=themes[color];
+ const common='<style>body{font:17px system-ui,sans-serif;text-align:center;background:#f2f6fa;color:#173044;margin:0;padding:12px}button{font:inherit;border:0;background:'+accent+';color:white;padding:12px;border-radius:10px;margin:5px;cursor:pointer;min-width:48px;min-height:44px}#area{margin:15px auto;max-width:380px}h3{margin:4px}p{margin:8px}#target{position:absolute;min-width:50px;min-height:50px;background:#e98b35;color:#172638;border-radius:50%}#field{height:180px;position:relative;border:1px solid #b4c2d1;border-radius:10px;background:white;overflow:hidden}#cards{display:grid;grid-template-columns:repeat(4,1fr)}#cards button{height:55px;margin:3px}#answer{width:100px;font:inherit;padding:10px}</style>';
+ const title='<h3>'+gameNames[theme]+'</h3><div id="status">準備開始</div><button id="start">開始／重玩</button>';
+ let game='';
+ if(theme==="reaction")game='<div id="field"><button id="target" hidden>點</button></div><script>let score=0,end,timer;const field=document.getElementById("field"),target=document.getElementById("target"),s=document.getElementById("status");function move(){target.style.left=Math.random()*Math.max(0,field.clientWidth-55)+"px";target.style.top=Math.random()*Math.max(0,field.clientHeight-55)+"px";}document.getElementById("start").onclick=()=>{clearInterval(timer);score=0;end=Date.now()+'+duration*1000+';target.hidden=false;move();timer=setInterval(()=>{let left=Math.max(0,Math.ceil((end-Date.now())/1000));s.textContent="剩 "+left+" 秒｜分數 "+score;if(left===0){clearInterval(timer);target.hidden=true}},200)};target.onclick=()=>{if(Date.now()<end){score++;move()}};<\/script>';
+ if(theme==="memory")game='<div id="cards"></div><script>const board=document.getElementById("cards"),status=document.getElementById("status");let open=[],matched=0,locked=false,generation=0;document.getElementById("start").onclick=()=>{generation++;board.innerHTML="";open=[];matched=0;locked=false;let n='+ (diff==="hard"?8:diff==="medium"?6:4) +';let cards=Array.from({length:n*2},(_,i)=>i%n);for(let i=cards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]];}cards.forEach((v,i)=>{const b=document.createElement("button");b.textContent="?";b.onclick=()=>{if(locked||b.disabled||open.some(x=>x.b===b))return;b.textContent="◆ "+(v+1);open.push({v,b});if(open.length===2){if(open[0].v===open[1].v){open.forEach(x=>x.b.disabled=true);matched++;status.textContent="已配對 "+matched+" / "+n;open=[];if(matched===n)status.textContent="全部配對成功！";}else{locked=true;const turn=generation;setTimeout(()=>{if(turn!==generation)return;open.forEach(x=>x.b.textContent="?");open=[];locked=false},500)}}};board.appendChild(b)});status.textContent="開始尋找相同圖案"};document.getElementById("start").click();<\/script>';
+ if(theme==="math")game='<div id="question"></div><input id="answer" type="number" inputmode="numeric"><button id="check">送出</button><script>let a,b,score=0,active=false,end,timer;const s=document.getElementById("status"),q=document.getElementById("question"),inp=document.getElementById("answer");function next(){a=1+Math.floor(Math.random()*'+(diff==="hard"?45:diff==="medium"?20:9)+');b=1+Math.floor(Math.random()*'+(diff==="hard"?45:diff==="medium"?20:9)+');q.textContent=a+" + "+b+" = ?";inp.value="";inp.focus()}document.getElementById("start").onclick=()=>{clearInterval(timer);score=0;active=true;end=Date.now()+'+duration*1000+';next();timer=setInterval(()=>{let left=Math.max(0,Math.ceil((end-Date.now())/1000));s.textContent="分數 "+score+"｜"+left+" 秒";if(!left){active=false;clearInterval(timer);q.textContent="完成！"}},200)};document.getElementById("check").onclick=()=>{if(!active)return;if(Number(inp.value)===a+b){score++;next()}else{s.textContent="再試一次"} };<\/script>';
+ return '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+common+'</head><body>'+title+game+'</body></html>';
+}
+function safePreview(html){
+ const policy='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; font-src data:; connect-src \'none\'; form-action \'none\';">';
+ const clean=html.trim().replace(/^<!doctype[^>]*>/i,"");
+ let contents;
+ if(/<head\b[^>]*>/i.test(clean))contents=clean.replace(/<head\b[^>]*>/i,match=>match+policy);
+ else if(/<html\b[^>]*>/i.test(clean))contents=clean.replace(/<html\b[^>]*>/i,match=>match+"<head>"+policy+"</head>");
+ else contents='<html lang="zh-Hant"><head>'+policy+'</head><body>'+clean+'</body></html>';
+ byId("gameFrame").srcdoc="<!doctype html>"+contents;
+}
+byId("makePrompt").onclick=makeWebPrompt;byId("copyPrompt").onclick=()=>copyText(value("webPrompt"),"webStatus");
+function updateWebDesign(){makeWebPrompt();setText("webStatus","設計條件已更新，可重新試玩內建遊戲或複製新提示詞。")}
+["gameTheme","gameDiff","gameStyle"].forEach(id=>byId(id).onchange=updateWebDesign);
+byId("gameIdea").oninput=updateWebDesign;
+byId("demoGame").onclick=()=>{makeWebPrompt();safePreview(builtinGame(value("gameTheme"),value("gameDiff"),value("gameStyle")));setText("webStatus","已載入自訂條件的內建遊戲。")};
+byId("previewHTML").onclick=()=>{const source=value("customHTML").trim();if(!source){setText("webStatus","請先貼上 HTML，或試玩內建遊戲。");return}safePreview(source);setText("webStatus","已隔離預覽貼上的 HTML。")};makeWebPrompt();
+
+const storyCanvas=byId("storyCanvas"),storyCtx=storyCanvas.getContext("2d");
+const sceneNames={space:"太空探險",ocean:"深海研究",city:"智慧城市"},moodNames={bright:"明亮活潑",calm:"冷靜專注",mystery:"神祕探索"};
+function wrapText(context,text,maxWidth){const lines=[];let line="";for(const letter of text){if(context.measureText(line+letter).width>maxWidth&&line){lines.push(line);line=letter}else line+=letter}if(line)lines.push(line);return lines}
+function createStory(){
+ const character=value("character").trim()||"探索者",scene=value("scene"),mood=value("mood"),action=value("action").trim()||"發現新科技";
+ const msg=character+"來到"+sceneNames[scene]+"的世界，為了"+action+"，運用智慧科技開啟新的探索旅程。";
+ const colors={bright:["#1b6f9b","#f8c952","#f7a456"],calm:["#0f4855","#a2d9cd","#8fb4e8"],mystery:["#25234f","#e2bedf","#8e86e9"]}[mood];
+ const c=storyCtx,w=storyCanvas.width,h=storyCanvas.height;
+ const gradient=c.createLinearGradient(0,0,w,h);gradient.addColorStop(0,colors[0]);gradient.addColorStop(1,"#101b2c");c.fillStyle=gradient;c.fillRect(0,0,w,h);
+ c.fillStyle=colors[1];
+ if(scene==="space"){for(let i=0;i<45;i++){c.beginPath();c.arc((i*139+31)%w,(i*83+25)%270,1+i%3,0,Math.PI*2);c.fill()}c.beginPath();c.arc(510,125,65,0,Math.PI*2);c.fill()}
+ if(scene==="ocean"){for(let i=0;i<7;i++){c.beginPath();c.arc(65+i*87,225+(i%3)*29,38,0,Math.PI*2);c.strokeStyle=colors[1];c.lineWidth=5;c.stroke()}}
+ if(scene==="city"){for(let i=0;i<9;i++){const height=45+(i*67)%125;c.fillRect(i*78,280-height,64,height)}}
+ c.fillStyle=colors[2];c.beginPath();c.arc(265,165,50,0,Math.PI*2);c.fill();c.fillRect(218,211,94,80);
+ c.fillStyle="#edf6ff";c.beginPath();c.arc(245,160,6,0,Math.PI*2);c.arc(285,160,6,0,Math.PI*2);c.fill();
+ c.fillStyle="rgba(0,0,0,.48)";c.fillRect(0,310,w,140);c.fillStyle="#fff";c.font="bold 30px Microsoft JhengHei, sans-serif";c.fillText(character+"｜"+sceneNames[scene],24,350,632);
+ c.font="21px Microsoft JhengHei, sans-serif";wrapText(c,msg,w-48).slice(0,3).forEach((line,i)=>c.fillText(line,24,383+i*25));
+ setText("storyText",msg);byId("creativePrompt").value="請為角色「"+character+"」製作"+moodNames[mood]+"風格的故事卡，場景為"+sceneNames[scene]+"，行動為「"+action+"」。請提供一張構圖清楚的圖片提示詞、一段 30 秒旁白及適合此情境的短影片分鏡。";
+ setText("creativeStatus","故事卡已完成，可下載圖像或播放語音。");
+}
+byId("makeStory").onclick=createStory;
+function storyDesignChanged(){setText("creativeStatus","設計條件已修改，按「製作故事卡」更新圖像、文字及提示詞。")}
+["character","action"].forEach(id=>byId(id).oninput=storyDesignChanged);
+["scene","mood"].forEach(id=>byId(id).onchange=storyDesignChanged);
+byId("copyCreative").onclick=()=>copyText(value("creativePrompt"),"creativeStatus");
+byId("speakStory").onclick=()=>{
+ if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){setText("creativeStatus","此瀏覽器未支援語音合成，仍可閱讀故事文字。");return}
+ try{
+  speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(byId("storyText").textContent);
+  utterance.lang="zh-TW";utterance.rate=0.9;
+  utterance.onend=()=>setText("creativeStatus","故事語音播放完成。");
+  utterance.onerror=()=>setText("creativeStatus","語音播放未完成，請確認裝置支援及語音設定。");
+  speechSynthesis.speak(utterance);setText("creativeStatus","正在播放故事語音。");
+ }catch{setText("creativeStatus","裝置未能播放語音，仍可閱讀故事文字。")}
+};
+byId("downloadStory").onclick=()=>{try{downloadImage(storyCanvas.toDataURL("image/png"),"多模態故事卡.png");setText("creativeStatus","已送出故事卡下載，請查看瀏覽器的下載紀錄。")}catch{setText("creativeStatus","裝置未能下載圖像，可使用系統截圖保留故事卡。")}};createStory();
+
+const toolsData=[["plan","任務規劃"],["search","搜尋資料"],["organize","整理資訊"],["verify","檢查證據"],["output","輸出成果"]], jobNames={trip:"校園科技參訪",report:"半導體簡報",event:"智慧機器人展示"};
+let workflow=[];
+function renderWorkflow(){
+ const cards=byId("toolCards");cards.replaceChildren();toolsData.forEach(([key,label])=>{const b=document.createElement("button");b.textContent=label;b.disabled=workflow.includes(key);b.onclick=()=>{workflow.push(key);renderWorkflow()};cards.append(b)});
+ const list=byId("workflow");list.replaceChildren();workflow.forEach((key,index)=>{const li=document.createElement("li");li.textContent=toolsData.find(([id])=>id===key)[1];const actions=document.createElement("span");const up=document.createElement("button");up.textContent="↑";up.disabled=index===0;up.onclick=()=>{[workflow[index-1],workflow[index]]=[workflow[index],workflow[index-1]];renderWorkflow()};const down=document.createElement("button");down.textContent="↓";down.disabled=index===workflow.length-1;down.onclick=()=>{[workflow[index+1],workflow[index]]=[workflow[index],workflow[index+1]];renderWorkflow()};const del=document.createElement("button");del.textContent="刪除";del.onclick=()=>{workflow.splice(index,1);renderWorkflow()};actions.append(up,down,del);li.append(actions);list.append(li)});
+}
+function evaluateWorkflow(sequence,job){
+ const state={plan:false,search:false,organize:false,verify:false,output:false},log=[];
+ for(const step of sequence){
+  let valid=true, message="";
+  if(step==="plan")message="定義 "+jobNames[job]+" 的目標與限制。";
+  if(step==="search"){valid=state.plan;message=valid?"模擬找到 3 份資料，其中 1 份需要查證。":"缺少任務規劃，搜尋範圍尚不明確。"}
+  if(step==="organize"){valid=state.search;message=valid?"依主題整理資料，標出資料來源。":"缺少搜尋結果，無法整理資料。"}
+  if(step==="verify"){valid=state.organize;message=valid?"比對資料來源，標出一項未確認的訊息。":"缺少整理好的資訊，無法驗證。"}
+  if(step==="output"){valid=state.verify;message=valid?"產生 "+jobNames[job]+" 的初步成果及待確認清單。":"結果尚未經過完整查證。"}
+  state[step]=valid;log.push({valid,message});
+ }
+ return{success:state.output&&state.verify,log};
+}
+byId("runAgent").onclick=()=>{const result=evaluateWorkflow(workflow,value("agentTask"));const log=byId("agentLog");log.replaceChildren();result.log.forEach(item=>{const row=document.createElement("p");row.textContent=(item.valid?"✓ ":"! ")+item.message;row.className=item.valid?"pass":"warn";log.append(row)});setText("agentStatus",result.success?"流程執行完成，成功產生有查證紀錄的成果。":"流程有缺漏或順序問題，請根據執行紀錄調整。")};
+byId("resetAgent").onclick=()=>{workflow=[];renderWorkflow();byId("agentLog").replaceChildren();setText("agentStatus","流程已清除。")};
+byId("agentTask").onchange=()=>{byId("agentLog").replaceChildren();setText("agentStatus","任務已更新，請重新執行目前工作流程。")};renderWorkflow();
+
+
+const displayDevices={phone:"智慧手機整合運算晶片、相機、行動通訊、觸控與顯示面板。",watch:"智慧手錶整合小型晶片、感測器、無線連線與低功耗顯示。",tv:"智慧電視整合視訊晶片、網路應用及大尺寸顯示面板。"};
+function displayModel(type,r,g,b){
+ const black=r===0&&g===0&&b===0;
+ return {black,backlit:type==="lcd",emission:type==="lcd"?"背光穿過液晶與彩色濾光層形成像素。":black?"純黑時，這個 OLED 像素可關閉發光。":"OLED 的子像素自行發光形成顏色。"};
+}
+function drawDisplay(){
+ const r=numeric("red"),g=numeric("green"),b=numeric("blue"),type=value("panelType");
+ const info=displayModel(type,r,g,b);
+ setText("redValue",r);setText("greenValue",g);setText("blueValue",b);setText("rgbLabel","RGB "+r+", "+g+", "+b);
+ byId("colorPreview").style.backgroundColor="rgb("+r+","+g+","+b+")";
+ byId("colorPreview").style.color=(0.299*r+0.587*g+0.114*b)>140?"#142638":"#fff";
+ const components=byId("subpixels").children;
+ components[0].style.backgroundColor="rgb("+r+",0,0)";components[1].style.backgroundColor="rgb(0,"+g+",0)";components[2].style.backgroundColor="rgb(0,0,"+b+")";
+ byId("pixelModel").style.backgroundColor="rgb("+r+","+g+","+b+")";
+ byId("pixelModel").style.color=(0.299*r+0.587*g+0.114*b)>140?"#142638":"#fff";
+ byId("backlightModel").hidden=!info.backlit;
+ setText("panelStatus",info.emission);setText("displayStatus",displayDevices[value("deviceType")]+(info.black?" 目前像素為純黑。":" 目前顏色由 RGB 強度混合而成。"));
+}
+function setRGB(r,g,b){byId("red").value=r;byId("green").value=g;byId("blue").value=b;drawDisplay()}
+["red","green","blue"].forEach(id=>byId(id).oninput=drawDisplay);
+["panelType","deviceType"].forEach(id=>byId(id).onchange=drawDisplay);
+byId("pureBlack").onclick=()=>setRGB(0,0,0);byId("pureWhite").onclick=()=>setRGB(255,255,255);byId("mixColor").onclick=()=>setRGB(140,35,255);drawDisplay();
+
+const computerEras={large:"大型電腦以集中式資源執行通用運算，後來的電晶體與積體電路促進小型化。",pc:"個人電腦普及後，CPU、記憶體、儲存裝置與圖形處理晶片形成常見架構。",mobile:"行動裝置常採 SoC 整合 CPU、GPU、通訊及感測控制，兼顧空間與能源需求。",ai:"AI 運算需求促進 GPU、NPU 等加速器與 CPU 協作，改善適用工作負載的效率。"};
+const chipTasks={control:{best:"cpu",why:"流程控制與一般程式通常由 CPU 執行，因其通用且適合多樣指令。"},image:{best:"gpu",why:"大量像素可平行運算，GPU 常適合此類工作。"},inference:{best:"npu",why:"支援的神經網路模型可由 NPU 等 AI 加速器執行，以提升適用推論的效率。"}};
+const chipNames={cpu:"CPU",gpu:"GPU",npu:"NPU"};
+function updateEra(){setText("eraInfo",computerEras[value("computerEra")]);setText("chipStatus","選擇一種處理器嘗試分配任務。");document.querySelectorAll("[data-chip]").forEach(button=>button.classList.remove("selected"))}
+function evaluateChip(task,chip){return{recommended:chipTasks[task].best===chip,description:chipTasks[task].why}}
+byId("computerEra").onchange=updateEra;byId("chipTask").onchange=updateEra;
+document.querySelectorAll("[data-chip]").forEach(button=>button.onclick=()=>{const result=evaluateChip(value("chipTask"),button.dataset.chip);document.querySelectorAll("[data-chip]").forEach(b=>b.classList.toggle("selected",b===button));setText("chipStatus",chipNames[button.dataset.chip]+(result.recommended?" 是此情境的典型選擇。":" 可在部分系統執行此任務。建議比較其他架構。")+result.description)});
+updateEra();
+
+const netPresets={wifi:{name:"Wi-Fi",rate:100,delay:15},"4g":{name:"4G",rate:30,delay:45},"5g":{name:"5G",rate:200,delay:18},wire:{name:"有線網路",rate:300,delay:8}};
+function estimateTransfer(dataMB,rateMbps,networkDelay,targetDelay){return dataMB*8000/rateMbps+networkDelay+targetDelay}
+function renderNetwork(){
+ const network=netPresets[value("networkType")],rate=numeric("networkRate"),data=numeric("dataSize"),edge=value("networkTarget")==="edge",targetDelay=edge?8:65;
+ const time=estimateTransfer(data,rate,network.delay,targetDelay);
+ setText("dataSizeValue",data+" MB");setText("rateValue",rate+" Mbps");setText("networkMiddle",network.name);setText("networkEnd",edge?"邊緣節點":"雲端中心");
+ setText("networkTime",time>=1000?(time/1000).toFixed(2)+" 秒":Math.round(time)+" ms");
+ byId("networkBar").style.width=Math.max(4,Math.min(100,time/10000*100))+"%";
+ setText("networkStatus","傳輸時間約 "+(data*8000/rate).toFixed(0)+" ms，加上設定的連線與處理位置往返延遲 "+(network.delay+targetDelay)+" ms。");
+}
+byId("networkType").onchange=()=>{byId("networkRate").value=netPresets[value("networkType")].rate;renderNetwork()};
+["networkRate","dataSize"].forEach(id=>byId(id).oninput=renderNetwork);
+byId("networkTarget").onchange=renderNetwork;renderNetwork();
+
+function seededRandom(seed){let state=seed>>>0;return()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296}}
+function samplePoint(kind,random){const noise=()=>random()+random()-1;return{x:Math.max(24,Math.min(636,(kind===0?210:450)+noise()*220)),y:Math.max(24,Math.min(416,(kind===0?175:265)+noise()*190)),kind}}
+function buildDataset(count,bluePercent,noisePercent){
+ const random=seededRandom(7861),blueCount=Math.round(count*bluePercent/100),generated=[];
+ for(let i=0;i<count;i++){const point=samplePoint(i<blueCount?0:1,random);const actual=point.kind;generated.push({...point,kind:random()<noisePercent/100?1-actual:actual})}
+ return generated;
+}
+function compareDataAccuracy(){
+ if(!model)return null;
+ const rng=seededRandom(91321),points=Array.from({length:80},(_,i)=>samplePoint(i<40?0:1,rng));
+ const correct=points.filter(p=>predict(p.x,p.y)===p.kind).length;
+ return{correct,total:points.length,percent:Math.round(correct/points.length*100)};
+}
+function setDataLabels(){setText("sampleCountValue",value("sampleCount"));setText("balanceValue",value("balance")+"%");setText("noiseValue",value("noise")+"%")}
+function generateAndTrain(){
+ samples=buildDataset(numeric("sampleCount"),numeric("balance"),numeric("noise"));
+ model=null;testing=null;redraw();
+ byId("train").onclick();
+ const result=compareDataAccuracy();
+ setText("dataStats",result?"固定平衡測試集：正確 "+result.correct+" / "+result.total+"，準確率 "+result.percent+"%。請到上方查看分類界線。":"目前有效類別不足，請調整資料組合。");
+}
+["sampleCount","balance","noise"].forEach(id=>byId(id).oninput=setDataLabels);
+byId("generateData").onclick=generateAndTrain;
+byId("balancedData").onclick=()=>{byId("sampleCount").value=48;byId("balance").value=50;byId("noise").value=0;setDataLabels();generateAndTrain()};
+const baseTrain=byId("train").onclick;byId("train").onclick=()=>{baseTrain();const result=compareDataAccuracy();setText("dataStats",result?"固定平衡測試集：正確 "+result.correct+" / "+result.total+"，準確率 "+result.percent+"%。":"請先建立兩個類別的資料並訓練。")};
+setDataLabels();
+
+
+const sensorCanvas=byId("sensorCanvas"),sctx=sensorCanvas.getContext("2d");
+const hazards=[{x:155,y:50,w:55,h:210},{x:330,y:115,w:55,h:220},{x:480,y:0,w:40,h:210}];
+const starLocations=[{x:90,y:310},{x:265,y:55},{x:560,y:300}];
+let ball={x:45,y:45},collected=[],tiltEnabled=false,baseline=null,lastTilt=0,tiltWait=null;
+const heldDirections=new Map();
+function blockedBall(x,y){return hazards.some(r=>x+13>r.x&&x-13<r.x+r.w&&y+13>r.y&&y-13<r.y+r.h)}
+function moveBall(dx,dy){
+ if(collected.length===starLocations.length||!Number.isFinite(dx)||!Number.isFinite(dy))return;
+ const x=Math.max(13,Math.min(587,ball.x+dx)),y=Math.max(13,Math.min(347,ball.y+dy));
+ if(!blockedBall(x,ball.y))ball.x=x;
+ if(!blockedBall(ball.x,y))ball.y=y;
+ starLocations.forEach((p,i)=>{if(!collected.includes(i)&&Math.hypot(p.x-ball.x,p.y-ball.y)<26)collected.push(i)});
+ drawSensor();
+ if(collected.length===starLocations.length)setText("sensorStatus","三顆星星全數收集完成！");
+}
+function drawSensor(){
+ sctx.fillStyle="#f1f8fa";sctx.fillRect(0,0,600,360);
+ sctx.strokeStyle="#d6e3ea";sctx.lineWidth=1;for(let x=0;x<600;x+=30){sctx.beginPath();sctx.moveTo(x,0);sctx.lineTo(x,360);sctx.stroke()}
+ for(let y=0;y<360;y+=30){sctx.beginPath();sctx.moveTo(0,y);sctx.lineTo(600,y);sctx.stroke()}
+ sctx.fillStyle="#445b6b";hazards.forEach(r=>sctx.fillRect(r.x,r.y,r.w,r.h));
+ starLocations.forEach((p,i)=>{if(collected.includes(i))return;sctx.fillStyle="#e7ac22";sctx.beginPath();for(let j=0;j<10;j++){const a=-Math.PI/2+j*Math.PI/5,r=j%2===0?14:6;const x=p.x+Math.cos(a)*r,y=p.y+Math.sin(a)*r;j===0?sctx.moveTo(x,y):sctx.lineTo(x,y)}sctx.closePath();sctx.fill()});
+ sctx.fillStyle="#235ca9";sctx.beginPath();sctx.arc(ball.x,ball.y,13,0,Math.PI*2);sctx.fill();setText("starCount","星星 "+collected.length+" / 3");
+}
+function handleOrientation(event){
+ if(!tiltEnabled||!Number.isFinite(event.beta)||!Number.isFinite(event.gamma))return;
+ if(tiltWait!==null){clearTimeout(tiltWait);tiltWait=null}
+ if(baseline===null){baseline={beta:event.beta,gamma:event.gamma};setText("sensorStatus","已取得基準角度，緩慢傾斜手機控制小球。")}
+ const now=Date.now();if(now-lastTilt<45)return;lastTilt=now;
+ const angleDelta=(angle,base)=>((angle-base+540)%360)-180;
+ const dx=Math.max(-7,Math.min(7,angleDelta(event.gamma,baseline.gamma)*0.18));
+ const dy=Math.max(-7,Math.min(7,angleDelta(event.beta,baseline.beta)*0.18));
+ setText("angles","β "+Math.round(event.beta)+"°　γ "+Math.round(event.gamma)+"°");moveBall(dx,dy);
+}
+byId("enableTilt").onclick=async()=>{
+ if(!("DeviceOrientationEvent" in window)){setText("sensorStatus","裝置未提供方向感測，仍可用方向鍵完成挑戰。");return}
+ try{
+  if(typeof DeviceOrientationEvent.requestPermission==="function"&&await DeviceOrientationEvent.requestPermission()!=="granted"){setText("sensorStatus","無法使用體感。"+blockedHint());return}
+  baseline=null;tiltEnabled=true;window.removeEventListener("deviceorientation",handleOrientation);window.addEventListener("deviceorientation",handleOrientation);
+  setText("sensorStatus","正在等待手機方向感測訊號…");
+  if(tiltWait!==null)clearTimeout(tiltWait);
+  tiltWait=setTimeout(()=>{tiltWait=null;if(baseline===null)setText("sensorStatus","無法使用體感。"+blockedHint())},2500);
+ }catch{setText("sensorStatus","瀏覽器未提供感測權限，請使用方向鍵。")}
+};
+function stopHolding(button){
+ if(heldDirections.has(button)){clearInterval(heldDirections.get(button));heldDirections.delete(button)}
+}
+function stopAllDirections(){Array.from(heldDirections.keys()).forEach(stopHolding)}
+document.querySelectorAll("[data-sense]").forEach(button=>{
+ const step=()=>{const [dx,dy]=button.dataset.sense.split(",").map(Number);moveBall(dx*8,dy*8)};
+ // Pointer input starts immediately. Keyboard and assistive-technology clicks still work.
+ button.onclick=event=>{if(!event||event.detail===0)step()};
+ button.onpointerdown=event=>{
+  if(event&&event.button!==0&&event.pointerType==="mouse")return;
+  if(event&&button.setPointerCapture&&event.pointerId!==undefined)button.setPointerCapture(event.pointerId);
+  stopHolding(button);step();heldDirections.set(button,setInterval(step,65));
+ };
+ ["pointerup","pointercancel","lostpointercapture"].forEach(name=>button.addEventListener(name,()=>stopHolding(button)));
+});
+window.addEventListener("blur",stopAllDirections);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopAllDirections()});
+window.addEventListener("orientationchange",()=>{if(tiltEnabled){baseline=null;setText("sensorStatus","手機方向已改變，正在重新取得基準角度。")}});
+byId("resetSensor").onclick=()=>{stopAllDirections();ball={x:45,y:45};collected=[];baseline=null;drawSensor();setText("sensorStatus",tiltEnabled?"已重設。將手機放在舒適角度，再開始操作。":"已重設。使用方向鍵或手機體感。")};drawSensor();
+
+const cases=[
+ {headline:"這支人形機器人「一場直播中完成全部家事」影片是真是假？",desc:"社群帳號轉貼一段快速剪輯影片，聲稱機器人已能獨立完成所有家庭任務。資訊沒有直播連結。",source:"發布者是二次轉貼帳號，找不到原始完整直播。",time:"影片截圖標示本週，原始影片時間不明。",cross:"其他報導只介紹實驗室單項操作，尚無法證實全部家事的說法。",answer:"uncertain",explain:"現有證據不足。應找到原始未剪輯影片與獨立測試，再判斷能力。"},
+ {headline:"某 AI 晶片圖卡宣稱「所有 AI 應用速度提升 100 倍」",desc:"一張未標示測試條件的宣傳圖被轉貼，宣稱新晶片在任何 AI 任務中皆提升 100 倍。",source:"圖卡來自非官方整理帳號，沒有測試方法或原始報告。",time:"圖卡發表後，原廠公布的正式資料已明確限定 100 倍為某一特定稀疏運算情境。",cross:"有不同模型及資料型態的實測，證實並非所有 AI 任務都能達到此倍數。",answer:"misleading",explain:"把特定情境的數字擴大到所有應用已有明確反證，應保留測試條件。"},
+ {headline:"校園公告將測試新的智慧感測設備",desc:"一則校園智慧裝置試辦的公告標示日期、負責單位及聯絡方式，學生想確認是否為官方訊息。",source:"已查到校方官方公告的原始頁面，列出負責單位。",time:"公告時間與試辦日期、校方行事曆一致。",cross:"另一份校方公開會議紀錄亦記載相同試辦項目與負責單位。",answer:"supported",explain:"具備第一手來源、時序一致及第二份可查證的佐證。目前可支持公告存在，但仍需確認後續異動。"}
+];
+let clues=new Set();
+function loadCase(){
+ const data=cases[numeric("caseSelect")];clues=new Set();setText("caseHeadline",data.headline);setText("caseDesc",data.desc);
+ byId("evidence").replaceChildren();byId("verdict").value="";byId("reason").value="";setText("detectiveStatus","請先蒐集至少兩種線索。");
+}
+document.querySelectorAll("[data-evidence]").forEach(b=>b.onclick=()=>{
+ const key=b.dataset.evidence;if(clues.has(key))return;clues.add(key);
+ const clue=document.createElement("p");clue.textContent=({source:"來源",time:"時間",cross:"交叉查證"})[key]+"｜"+cases[numeric("caseSelect")][key];byId("evidence").append(clue);setText("detectiveStatus","已取得 "+clues.size+" / 3 項線索。")
+});
+byId("caseSelect").onchange=loadCase;
+byId("judge").onclick=()=>{
+ if(clues.size<2||!value("verdict")||value("reason").trim().length<5){setText("detectiveStatus","請取得至少兩種線索、選擇判斷，並寫下理由。");return}
+ const data=cases[numeric("caseSelect")];setText("detectiveStatus",(value("verdict")===data.answer?"判斷符合目前證據。":"再比較你蒐集的線索與其他佐證。")+data.explain)
+};loadCase();
+
+const lessonIds=["logic","compute","iot","learn","webcraft","creative","agent","robot","sensor","detective"];
+let currentPanel=null;
+const drafts=new Map();
+function readCompleted(){
+ try{
+  const saved=JSON.parse(localStorage.getItem("tku-tech-complete")||"[]");
+  return new Set(Array.isArray(saved)?saved.filter(id=>lessonIds.includes(id)):[]);
+ }catch{return new Set()}
+}
+const completed=readCompleted();
+function navigate(id,updateHash=true){
+ if(window.SITE_EMBED)updateHash=false;
+ if(!["home",...lessonIds].includes(id))id="home";
+ if(currentPanel===id){
+  if(updateHash&&location.hash!=="#"+id)location.hash=id;
+  return;
+ }
+ if(lessonIds.includes(currentPanel))drafts.set(currentPanel,value("reflection"));
+ if(currentPanel==="sensor"){
+  stopAllDirections();tiltEnabled=false;window.removeEventListener("deviceorientation",handleOrientation);
+  if(tiltWait!==null){clearTimeout(tiltWait);tiltWait=null}
+  setText("sensorStatus","體感已暫停，重新進入後可再次啟用。");
+ }
+ if(currentPanel==="creative"&&"speechSynthesis" in window)speechSynthesis.cancel();
+ if(currentPanel==="compute")stopRace();
+ if(currentPanel==="robot"&&timer){clearInterval(timer);timer=null;drawBoard();setText("robotStatus","導航已暫停，可重新規劃路徑。")}
+ if(currentPanel!==null&&window.interactReady)onLeavePanel(currentPanel);
+ currentPanel=id;
+ document.querySelectorAll("main section").forEach(panel=>panel.hidden=panel.id!==id);
+ byId("lessonRecord").hidden=!lessonIds.includes(id);
+ if(!byId("lessonRecord").hidden){
+  const data=LESSONS.find(row=>row[2]===id);
+  setText("recordTitle","第 "+data[0]+" 週學習紀錄");
+  byId("reflection").value=drafts.get(id)||"";
+  setText("recordStatus",completed.has(id)?"已標記完成。仍可修改學習紀錄。":"可複製後貼到 iClass 或 Google 表單。");
+ }
+ if(updateHash&&location.hash!=="#"+id)location.hash=id;
+ document.querySelectorAll("[data-page]").forEach(button=>{button.classList.toggle("active",button.dataset.page===id);button.setAttribute("aria-pressed",String(button.dataset.page===id))});
+ window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>navigate(b.dataset.page));
+window.addEventListener("hashchange",()=>navigate(location.hash.slice(1),false));
+byId("copyRecord").onclick=()=>{
+ const text=value("reflection").trim();if(!text){setText("recordStatus","請先寫下觀察到的結果或困難。");return}
+ const data=LESSONS.find(row=>row[2]===currentPanel);
+ if(data)copyText("第 "+data[0]+" 週｜"+data[3]+"\n我的操作與觀察：\n"+text,"recordStatus");
+};
+byId("markComplete").onclick=()=>{
+ if(!lessonIds.includes(currentPanel))return;
+ completed.add(currentPanel);updateProgress();
+ try{localStorage.setItem("tku-tech-complete",JSON.stringify([...completed]));setText("recordStatus","已標記完成。紀錄儲存在目前瀏覽器。")}
+ catch{setText("recordStatus","已標記完成。瀏覽器無法儲存進度，本次開啟期間仍會保留。")}
+};
+function updateProgress(){
+ document.querySelectorAll(".lesson-card").forEach(card=>{const done=completed.has(card.dataset.page);card.classList.toggle("done-card",done);card.querySelector(".completion").textContent=done?"已完成":"進入活動 →"});
+ setText("progressText",completed.size+" / "+lessonIds.length+" 項已完成");
+}
+updateProgress();
+
+/* 手機互動：音效、震動、體感、麥克風。所有感測資料只在手機上處理。 */
+let audioCtx=null;
+function wakeAudio(){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume()}catch{}}
+function beep(freq=440,ms=120){
+ if(!audioCtx)return;
+ try{const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime;o.frequency.value=freq;g.gain.setValueAtTime(0.15,t);g.gain.exponentialRampToValueAtTime(0.001,t+ms/1000);o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+ms/1000)}catch{}
+}
+function bump(id){
+ if(navigator.vibrate)try{navigator.vibrate(70)}catch{}
+ beep(150,160);const el=byId(id);el.classList.remove("hit");void el.offsetWidth;el.classList.add("hit");
+}
+const framed=window.self!==window.top;
+function blockedHint(){
+ if(framed)return "原因：目前是內嵌頁面，Google 協作平台不開放感測器。請改用課程的直接網址，或用畫面上的按鈕。";
+ if(/\bLine\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(navigator.userAgent))return "原因：目前在 LINE 或社群 App 的內建瀏覽器。請從選單改用 Chrome 或 Safari 開啟。";
+ if(!window.isSecureContext)return "原因：網址不是 https。請改用 https 開頭的網址。";
+ if(/Android/i.test(navigator.userAgent))return "請在 Chrome 點網址列旁的圖示，開啟此網站的「動作感應器」與「麥克風」權限後重新整理。也可用畫面上的按鈕。";
+ if(/iPhone|iPad|Macintosh/i.test(navigator.userAgent))return "請完全關閉此分頁再重新開啟，詢問權限時選「允許」。也可用畫面上的按鈕。";
+ return "這台裝置可能沒有感測器，請用畫面上的按鈕。";
+}
+async function askSensor(type){
+ const E=window[type];if(!E)return false;
+ if(typeof E.requestPermission==="function"){try{return await E.requestPermission()==="granted"}catch{return false}}
+ return true;
+}
+
+/* 第 4 週：手機當感測器 */
+let roomLamp=false,micStream=null,micLoop=null,shakeOn=false,shakeEnd=null,lastShake=0,lastMag=null,iotPrev={},shakeProbe=null;
+function iotAdjust(output){if(roomLamp)output.lamp=true}
+function iotHook(state,output){
+ const room=byId("room");room.classList.toggle("lit",output.lamp);room.classList.toggle("alarm",output.alarm);
+ byId("roomFan").classList.toggle("spin",output.fan);
+ setText("roomText",[output.lamp?"燈亮":"燈暗",output.fan?"風扇轉動":"風扇停止",output.alarm?"警報響起！":"警報待命"].join("｜"));
+ if(output.alarm&&!iotPrev.alarm){beep(880,180);setTimeout(()=>beep(660,220),200);if(navigator.vibrate)try{navigator.vibrate([100,60,100])}catch{}}
+ iotPrev={...output};
+}
+function clap(){roomLamp=!roomLamp;updateIoT();beep(roomLamp?700:400,80);
+ setText("senseStatus",roomLamp?"聽到拍手，開燈。":byId("lampBadge").classList.contains("on")?"聽到拍手，取消手動開燈；自動化規則仍讓燈亮著。":"聽到拍手，關燈。")}
+function shake(){
+ const now=Date.now();if(now-lastShake<800)return;lastShake=now;
+ byId("motion").checked=true;updateIoT();
+ const armed=rules.some(r=>r.sensor==="motion");
+ setText("senseStatus",armed?"偵測到搖晃，移動感測器變成 1，三秒後恢復。":"偵測到搖晃，但還沒有「移動」規則。請先按「載入智慧家庭」或自行新增。");
+ clearTimeout(shakeEnd);shakeEnd=setTimeout(()=>{byId("motion").checked=false;updateIoT()},3000);
+}
+function onMotion(e){
+ const a=e.accelerationIncludingGravity;if(!a||!Number.isFinite(a.x))return;
+ if(shakeProbe!==null){clearTimeout(shakeProbe);shakeProbe=null;setText("senseStatus","搖晃感測已啟用，握緊手機輕輕搖一下。")}
+ const mag=Math.hypot(a.x,a.y,a.z);if(lastMag!==null&&Math.abs(mag-lastMag)>9)shake();lastMag=mag;
+}
+function stopMic(){if(micLoop!==null){clearInterval(micLoop);micLoop=null}if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null}byId("micBar").style.width="0%";setText("micOn","啟用拍手感測")}
+let micPending=false;
+byId("micOn").onclick=async()=>{
+ wakeAudio();if(micStream){stopMic();setText("senseStatus","麥克風已關閉。");return}
+ if(micPending)return;micPending=true;
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  if(currentPanel!=="iot"){stream.getTracks().forEach(t=>t.stop());return}
+  micStream=stream;
+  const an=audioCtx.createAnalyser();an.fftSize=1024;audioCtx.createMediaStreamSource(stream).connect(an);
+  const buf=new Uint8Array(an.fftSize);let quiet=0.02,last=Date.now()+500;
+  micLoop=setInterval(()=>{
+   an.getByteTimeDomainData(buf);let peak=0;for(const v of buf)peak=Math.max(peak,Math.abs(v-128)/128);
+   byId("micBar").style.width=Math.round(peak*100)+"%";
+   const now=Date.now();if(peak>0.35&&peak>quiet*4&&now-last>700){last=now;clap()}
+   quiet=quiet*0.95+peak*0.05;
+  },20);
+  setText("micOn","關閉麥克風");setText("senseStatus","麥克風已啟用，拍一下手試試看。聲音不會錄下或上傳。");
+ }catch{stopMic();setText("senseStatus","無法使用麥克風。"+blockedHint())}finally{micPending=false}
+};
+byId("shakeOn").onclick=async()=>{
+ wakeAudio();if(!await askSensor("DeviceMotionEvent")){setText("senseStatus","無法使用搖晃感測。"+blockedHint());return}
+ window.removeEventListener("devicemotion",onMotion);window.addEventListener("devicemotion",onMotion);lastMag=null;
+ setText("senseStatus","正在等待手機動作訊號…");clearTimeout(shakeProbe);
+ shakeProbe=setTimeout(()=>{shakeProbe=null;setText("senseStatus","未收到動作訊號。"+blockedHint())},2500);
+};
+byId("fakeClap").onclick=()=>{wakeAudio();clap()};
+byId("fakeShake").onclick=()=>{wakeAudio();shake()};
+
+/* 第 12 週：虛擬遙控器 */
+let hits=0,runStart=null,runEnd=null,runClock=null,usedAuto=false,best=null;
+function shortestFromStart(){const keep=position;position=start;const r=route();position=keep;return r?r.length:null}
+function drawScore(){
+ const s=runStart===null?0:((runEnd||Date.now())-runStart)/1000;
+ setText("runTime",s.toFixed(1)+" 秒");setText("runSteps",steps+" 步");setText("runHits",hits+" 次");
+}
+function clearRun(){clearInterval(runClock);runClock=null;hits=0;runStart=null;runEnd=null;usedAuto=false;drawScore()}
+function robotHook(kind){
+ if(kind==="reset"){best=null;setText("bestRun","尚無遙控紀錄");clearRun();return}
+ if(kind==="edit"){best=null;setText("bestRun","場景已變更，重新計分");position=start;steps=0;clearRun();return}
+ if(kind==="auto"){usedAuto=true;clearInterval(runClock);runClock=null;if(runStart!==null&&runEnd===null)runEnd=Date.now();drawScore();return}
+ if(runEnd!==null)return;
+ if(runStart===null&&!usedAuto){runStart=Date.now();runClock=setInterval(drawScore,100)}
+ if(kind==="hit"){hits++;bump("board")}else beep(520,40);
+ if(position===goal){
+  runEnd=Date.now();clearInterval(runClock);runClock=null;beep(880,150);setTimeout(()=>beep(1175,220),150);
+  const sec=(runEnd-runStart)/1000,min=shortestFromStart();
+  if(!usedAuto){
+   setText("robotStatus","抵達目標！你走了 "+steps+" 步、"+sec.toFixed(1)+" 秒、碰撞 "+hits+" 次；最短路徑是 "+min+" 步。");
+   if(best===null||sec<best){best=sec;setText("bestRun","最佳紀錄 "+sec.toFixed(1)+" 秒（"+steps+" 步、碰撞 "+hits+" 次）")}
+  }
+ }
+ drawScore();
+}
+byId("retryRobot").onclick=()=>{if(timer)return;position=start;steps=0;path=[];clearRun();drawBoard();setText("robotStatus","已回到起點，障礙物保留。推動搖桿開始計時。")};
+const stick=byId("stick"),knob=byId("knob");let stickDir=null,stickTimer=null;
+function stickStep(){if(stickDir&&!timer&&position!==goal)manualMove(stickDir[0],stickDir[1])}
+function stickMove(e){
+ const r=stick.getBoundingClientRect(),R=r.width/2;let dx=e.clientX-r.left-R,dy=e.clientY-r.top-R;const len=Math.hypot(dx,dy),lim=R*0.6;
+ if(len>lim){dx*=lim/len;dy*=lim/len}knob.style.transform="translate("+dx+"px,"+dy+"px)";
+ const next=len<R*0.3?null:Math.abs(dx)>Math.abs(dy)?[0,Math.sign(dx)]:[Math.sign(dy),0];
+ if(String(next)!==String(stickDir)){stickDir=next;clearInterval(stickTimer);stickTimer=null;if(next){stickStep();stickTimer=setInterval(stickStep,260)}}
+}
+function stickRelease(){stickDir=null;clearInterval(stickTimer);stickTimer=null;knob.style.transform=""}
+let stickHeld=false;
+stick.onpointerdown=e=>{wakeAudio();stickHeld=true;try{stick.setPointerCapture(e.pointerId)}catch{}stickMove(e);e.preventDefault()};
+stick.onpointermove=e=>{if(stickHeld)stickMove(e)};
+["pointerup","pointercancel","lostpointercapture"].forEach(n=>stick.addEventListener(n,()=>{stickHeld=false;stickRelease()}));
+drawScore();
+
+/* 第 13 週：遠端駕駛。車輛依「收到的指令」行駛，指令可能延遲或中斷。 */
+const driveCanvas=byId("driveCanvas"),dctx=driveCanvas.getContext("2d");
+const DRIVE={length:5200,speed:210,steer:240,half:78,w:360,h:480,carY:390};
+const modeNames={normal:"正常連線",delay:"訊號延遲",drop:"間歇斷線"};
+const roadCenter=d=>180+55*Math.sin(d/230)+16*Math.sin(d/101);
+const cones=Array.from({length:11},(_,i)=>{const d=600+i*410;return{d,x:roadCenter(d)+[-38,36,-30,40,-40,28,38,-36,32,-40,36][i]}});
+function newDrive(mode,delay,safe){return{mode,delay,safe,t:0,d:0,x:180,queue:[],exec:0,lost:false,off:false,crashes:0,offs:0,hit:new Set(),done:false}}
+function stepDrive(s,command,dt){
+ const ev=[];if(s.done)return ev;s.t+=dt;
+ s.lost=s.mode==="drop"&&s.t%3.5>2.3;
+ if(s.mode==="delay"){s.queue.push([s.t,command]);while(s.queue.length&&s.queue[0][0]<=s.t-s.delay)s.exec=s.queue.shift()[1]}
+ else if(!s.lost)s.exec=command;
+ const slow=s.lost&&s.safe,v=slow?0.15:1;
+ s.d+=DRIVE.speed*v*dt;s.x=Math.max(16,Math.min(344,s.x+s.exec*DRIVE.steer*v*dt));
+ const off=Math.abs(s.x-roadCenter(s.d))>DRIVE.half-12;if(off&&!s.off){s.offs++;ev.push("off")}s.off=off;
+ cones.forEach((c,i)=>{if(!s.hit.has(i)&&Math.abs(c.d-s.d)<26&&Math.abs(c.x-s.x)<25){s.hit.add(i);s.crashes++;ev.push("cone")}});
+ if(s.d>=DRIVE.length){s.done=true;ev.push("done")}
+ return ev;
+}
+let drive=newDrive("normal",0.6,false),driveFrame=null,driveLast=0,command=0,tiltCmd=null,tiltBase=null,wheelTilt=false,wheelProbe=null,dragCmd=null,keyCmd=0;
+const driveLog={};
+function drawDrive(){
+ const c=dctx,{w,h,carY,half}=DRIVE;c.fillStyle="#7fae86";c.fillRect(0,0,w,h);
+ for(let y=0;y<h;y+=6){const d=drive.d+carY-y,m=roadCenter(d);c.fillStyle="#f3f5f6";c.fillRect(m-half-4,y,half*2+8,6);c.fillStyle="#46555f";c.fillRect(m-half,y,half*2,6);if(((d%60)+60)%60<30){c.fillStyle="#e6d67a";c.fillRect(m-2,y,4,6)}}
+ const fy=carY-(DRIVE.length-drive.d);if(fy>-20){for(let i=0;i<12;i++){c.fillStyle=i%2?"#111":"#fff";c.fillRect(roadCenter(DRIVE.length)-half+i*13,fy,13,12)}}
+ cones.forEach((p,i)=>{const y=carY-(p.d-drive.d);if(y<-20||y>h+20)return;c.fillStyle=drive.hit.has(i)?"#8b6b5c":"#f07b2e";c.beginPath();c.moveTo(p.x,y-15);c.lineTo(p.x+12,y+11);c.lineTo(p.x-12,y+11);c.closePath();c.fill()});
+ c.save();c.translate(drive.x,carY);c.rotate(drive.exec*0.35);c.fillStyle=drive.off?"#c4552d":"#235ca9";c.fillRect(-13,-23,26,46);c.fillStyle="#cfe5f7";c.fillRect(-9,-12,18,11);c.restore();
+ c.fillStyle="rgba(18,42,58,.85)";c.fillRect(0,0,w,46);c.fillStyle="#fff";c.font="bold 15px Microsoft JhengHei, sans-serif";
+ c.fillText(drive.lost?"訊號中斷！":modeNames[drive.mode],12,29);c.fillText("失誤 "+(drive.crashes+drive.offs),150,29);c.fillText(Math.min(100,Math.floor(drive.d/DRIVE.length*100))+"%",w-58,29);
+ const needle=v=>(50+v*50)+"%";byId("cmdNeedle").style.left=needle(command);byId("execNeedle").style.left=needle(drive.exec);
+}
+function readCommand(){command=dragCmd!==null?dragCmd:keyCmd!==0?keyCmd:tiltCmd!==null?tiltCmd:0}
+function driveTick(now){
+ const dt=Math.min(0.05,(now-driveLast)/1000);driveLast=now;readCommand();
+ const ev=stepDrive(drive,command,dt);if(ev.includes("cone")||ev.includes("off"))bump("driveWrap");
+ drawDrive();
+ if(ev.includes("done")){driveFrame=null;finishDrive();return}
+ driveFrame=requestAnimationFrame(driveTick);
+}
+function finishDrive(){
+ beep(880,150);setTimeout(()=>beep(1175,220),150);
+ const key=drive.mode+(drive.mode==="drop"&&drive.safe?"+safe":"");
+ driveLog[key]={name:modeNames[drive.mode]+(drive.mode==="delay"?" "+drive.delay.toFixed(1)+" 秒":key.endsWith("safe")?"＋自動減速":""),t:drive.t,crashes:drive.crashes,offs:drive.offs};
+ const body=byId("driveRows");body.replaceChildren();
+ Object.values(driveLog).forEach(r=>{const tr=document.createElement("tr");[r.name,r.t.toFixed(1)+" 秒",r.crashes,r.offs].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td)});body.append(tr)});
+ byId("driveTable").hidden=false;setText("driveStart","再開一次");
+ setText("driveStatus","抵達終點！撞到 "+drive.crashes+" 個三角錐，駛出車道 "+drive.offs+" 次。換一種連線狀況再試，比較結果。");
+}
+function stopDrive(){if(driveFrame!==null){cancelAnimationFrame(driveFrame);driveFrame=null;setText("driveStart","開始駕駛")}}
+function prepareDrive(){stopDrive();drive=newDrive(value("driveMode"),numeric("driveDelay")/1000,byId("driveSafe").checked);byId("delayBox").hidden=drive.mode!=="delay";byId("safeBox").hidden=drive.mode!=="drop";setText("delayValue",drive.delay.toFixed(1)+" 秒");drawDrive()}
+["driveMode","driveSafe"].forEach(id=>byId(id).onchange=prepareDrive);byId("driveDelay").oninput=prepareDrive;
+byId("driveStart").onclick=()=>{wakeAudio();prepareDrive();tiltBase=null;tiltCmd=wheelTilt?0:null;setText("driveStart","重新開始");setText("driveStatus","沿著道路行駛，避開橘色三角錐。");driveLast=performance.now();driveFrame=requestAnimationFrame(driveTick);byId("driveWrap").scrollIntoView({block:"center"})};
+function onWheelTilt(e){
+ if(!Number.isFinite(e.gamma)||e.gamma===null)return;
+ if(wheelProbe!==null){clearTimeout(wheelProbe);wheelProbe=null;wheelTilt=true;setText("driveStatus","體感方向盤已啟用。直拿手機，左右傾斜來轉彎。")}
+ if(tiltBase===null)tiltBase=e.gamma;
+ const delta=((e.gamma-tiltBase+540)%360)-180;tiltCmd=Math.abs(delta)<2?0:Math.max(-1,Math.min(1,delta/25));
+ if(driveFrame===null){readCommand();drawDrive()}
+}
+byId("wheelOn").onclick=async()=>{
+ wakeAudio();if(!await askSensor("DeviceOrientationEvent")){setText("driveStatus","無法使用體感。"+blockedHint());return}
+ tiltBase=null;window.removeEventListener("deviceorientation",onWheelTilt);window.addEventListener("deviceorientation",onWheelTilt);
+ setText("driveStatus","正在等待手機方向訊號…");clearTimeout(wheelProbe);
+ wheelProbe=setTimeout(()=>{wheelProbe=null;setText("driveStatus","未收到方向訊號。"+blockedHint())},2500);
+};
+function dragSteer(e){const r=driveCanvas.getBoundingClientRect();dragCmd=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-0.5)*2.6))}
+driveCanvas.onpointerdown=e=>{try{driveCanvas.setPointerCapture(e.pointerId)}catch{}dragSteer(e)};
+driveCanvas.onpointermove=e=>{if(dragCmd!==null)dragSteer(e)};
+["pointerup","pointercancel","lostpointercapture"].forEach(n=>driveCanvas.addEventListener(n,()=>{dragCmd=null}));
+document.querySelectorAll("[data-steer]").forEach(b=>{b.onpointerdown=e=>{try{b.setPointerCapture(e.pointerId)}catch{}keyCmd=Number(b.dataset.steer)};["pointerup","pointercancel","lostpointercapture"].forEach(n=>b.addEventListener(n,()=>{keyCmd=0}))});
+window.addEventListener("keydown",e=>{if(currentPanel!=="sensor"||driveFrame===null)return;if(e.key==="ArrowLeft"||e.key==="ArrowRight"){keyCmd=e.key==="ArrowLeft"?-1:1;e.preventDefault()}});
+window.addEventListener("keyup",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight")keyCmd=0});
+prepareDrive();
+
+function onLeavePanel(id){
+ if(id==="iot"){stopMic();window.removeEventListener("devicemotion",onMotion);clearTimeout(shakeProbe);shakeProbe=null;clearTimeout(shakeEnd);byId("motion").checked=false;updateIoT()}
+ if(id==="robot"){stickHeld=false;stickRelease()}
+ if(id==="sensor"){stopDrive();window.removeEventListener("deviceorientation",onWheelTilt);clearTimeout(wheelProbe);wheelProbe=null;wheelTilt=false;tiltCmd=null;keyCmd=0;dragCmd=null}
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden){stopMic();stickHeld=false;stickRelease();if(driveFrame!==null){stopDrive();setText("driveStatus","畫面切換，駕駛已停止。請重新開始。")}}});
+
+window.interactReady=true;updateIoT();
+
+/* Google 協作平台內嵌時，提供獨立分頁 */
+if(framed&&typeof standalonePage==="function"){
+ byId("openBar").hidden=false;
+ byId("openAlone").onclick=()=>{
+  const url=URL.createObjectURL(new Blob([standalonePage(currentPanel)],{type:"text/html;charset=utf-8"}));
+  if(!window.open(url,"_blank"))setText("openNote","瀏覽器未允許開新分頁。請允許彈出視窗，或直接使用畫面上的按鈕操作。");
+ };
+}
+
+navigate((window.SITE_EMBED?document.body.dataset.start:location.hash.slice(1))||"home",false);
+</script></body></html>
