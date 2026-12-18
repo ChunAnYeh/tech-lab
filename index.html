@@ -255,6 +255,23 @@ button:disabled{opacity:.45;cursor:default}
 .play-box.big{position:fixed;inset:0;z-index:50;margin:0;border:0;border-radius:0;display:flex;flex-direction:column}
 .play-box.big .play-area{flex:1;min-height:0}
 .no-scroll{overflow:hidden}
+
+.lab-extension fieldset{min-width:0;margin:1rem 0;padding:.65rem 1rem;border:1px solid #9baeb6;border-radius:.6rem}
+.lab-extension label:not(.inline-control){display:block;font-weight:600}
+.lab-option{padding:.5rem 0;display:flex!important;align-items:flex-start;gap:.6rem}
+.lab-option input{flex:none;width:1.1rem;height:1.1rem;margin:.22rem 0 0}
+.lab-answer{margin:.75rem 0;padding:.8rem 1rem;border-left:4px solid #267083;background:#edf5f7;color:#122a3a}
+.lab-figure{max-width:34rem;margin:1rem 0}
+.lab-figure figcaption,.lab-extension caption{text-align:left;padding:.4rem 0}
+.lab-desk{position:relative;aspect-ratio:2.6;background:repeating-linear-gradient(4deg,#d3ab80 0 9%,#dcb88e 10% 24%);border:1px solid #8b5d37;border-radius:.7rem;margin-bottom:.25rem}
+.lab-desk i{position:absolute;display:block}
+.lab-cup{left:14%;top:36%;width:13%;height:37%;border-radius:20% 20% 42% 42%;background:#116ca8;box-shadow:inset -8px -6px #12517b,4px 6px 6px #76543966}
+.lab-cup::after{content:"";position:absolute;top:19%;left:85%;width:42%;height:46%;border:.28rem solid #116ca8;border-radius:50%}
+.lab-book{left:38%;top:31%;width:25%;height:42%;background:#ffdb57;border:2px solid #856313;border-left:6px solid #856313;border-radius:4px;transform:rotate(-7deg);box-shadow:4px 5px 6px #76543966}
+.lab-pot{left:75%;top:53%;width:13%;height:23%;border-radius:15% 15% 42% 42%;background:#aa4b30;box-shadow:4px 5px 6px #76543966}
+.lab-pot::before,.lab-pot::after{content:"";position:absolute;bottom:87%;height:130%;width:64%;background:#247849;border-radius:76% 12% 68% 20%}
+.lab-pot::before{left:-12%;transform:rotate(-60deg)}.lab-pot::after{right:-6%;transform:rotate(15deg)}
+.lab-extension ol li{margin-block:.45rem}
 </style></head><body><header><div class="shell"><div class="eyebrow">淡江大學｜電子與電腦科技</div><h1>口袋科技實驗室</h1><p>用手機動手做十個科技實驗，探索晶片、人工智慧和智慧機器人。</p></div></header><main class="shell"><div id="openBar" class="open-bar" hidden><p id="openNote">要用體感或麥克風，請先獨立開啟。其他功能可直接在這裡操作。</p><button id="openAlone" class="primary">獨立開啟</button></div><nav aria-label="平台導覽"><button data-page="home" class="active">← 活動列表</button></nav><section id="home"><div class="home-head"><h2>每週科技實驗</h2><span class="progress" id="progressText">0 / 10 項已完成</span></div><div class="lesson-grid"><button class="lesson-card" data-page="logic"><div class="badge-line"><span class="week">第 02 週</span><span>3/2</span><span class="kind">實際電路模擬</span></div><h3>晶片邏輯與顯示科技</h3><p>操控邏輯閘、RGB 像素與 LCD／OLED 顯示原理，探索消費電子。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="compute"><div class="badge-line"><span class="week">第 03 週</span><span>3/9</span><span class="kind">運算模型</span></div><h3>CPU、GPU、NPU 運算探索</h3><p>改變平行運算條件，再為影像、AI 推論及一般工作分配處理器。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="iot"><div class="badge-line"><span class="week">第 04 週</span><span>3/16</span><span class="kind">規則模擬</span></div><h3>智慧家庭與行動通訊</h3><p>用拍手和搖晃觸發智慧家電規則，再模擬雲端／邊緣資料傳輸。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="learn"><div class="badge-line"><span class="week">第 05 週</span><span>3/23</span><span class="kind">實際分類演算法</span></div><h3>大數據與 AI 分類實驗</h3><p>調整資料量、類別比例與標籤品質，訓練模型並比較固定測試集準確率。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="webcraft"><div class="badge-line"><span class="week">第 06 週</span><span>3/30</span><span class="kind">網頁製作</span></div><h3>AI 網頁創作挑戰</h3><p>設計遊戲、產生提示詞，試玩或預覽 AI 回傳的 HTML。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="creative"><div class="badge-line"><span class="week">第 08 週</span><span>4/13</span><span class="kind">瀏覽器創作</span></div><h3>多模態創意工坊</h3><p>製作故事卡、語音與跨模態提示詞。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="agent"><div class="badge-line"><span class="week">第 11 週</span><span>5/4</span><span class="kind">流程模擬</span></div><h3>AI Agent 任務挑戰</h3><p>將多步驟工具卡排成工作流程並試著執行。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="robot"><div class="badge-line"><span class="week">第 12 週</span><span>5/11</span><span class="kind">實際搜尋演算法</span></div><h3>機器人迷宮</h3><p>用虛擬搖桿遙控機器人，再和最短路徑比較。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="sensor"><div class="badge-line"><span class="week">第 13 週</span><span>5/18</span><span class="kind">手機方向感測</span></div><h3>手機體感避障挑戰</h3><p>傾斜手機收集星星，再體驗訊號延遲與斷線下的遠端駕駛。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="detective"><div class="badge-line"><span class="week">第 14 週</span><span>5/25</span><span class="kind">查證情境模擬</span></div><h3>真假 AI 偵探</h3><p>採集來源、時間及佐證線索，提出可信度判斷。</p><span class="completion">進入活動 →</span></button></div><p class="notice">所有實驗皆可在本機網頁操作。裝置可能有不同的感測器或語音功能支援，體感實驗備有方向鍵操作。</p></section><section id="logic">
   <h2>晶片裡的邏輯開關</h2>
   <p class="intro">選擇邏輯閘，再切換 A、B 訊號。觀察輸出以及燈泡變化。</p>
@@ -317,6 +334,18 @@ button:disabled{opacity:.45;cursor:default}
  <label class="label" for="creativePrompt">給生成式 AI 的提示詞</label><p class="notice">上面的故事卡是網頁程式畫的。想做出真正的 AI 作品，請複製下面這段，貼到老師指定的 AI 工具（例如 ChatGPT 或 Gemini），它會依你的角色寫出圖片提示詞、旁白和短影片分鏡。</p><textarea id="creativePrompt" rows="4" readonly></textarea><button id="copyCreative">複製提示詞</button>
  <div class="status" id="creativeStatus" aria-live="polite">填寫角色與行動，製作你的故事卡。</div>
  <details class="challenge"><summary>動手挑戰（點開看任務）</summary>使用同一個角色製作兩張風格不同的卡片。比較圖像、語音與文字各自傳達了哪些資訊。</details>
+
+<div class="extension lab-extension" id="visionLab">
+<h3>圖像理解｜同一張圖，AI 看得準嗎？</h3>
+<p>先觀察桌面插圖，再用畫面中的證據檢查兩種提示詞的示例回答。</p>
+<figure class="lab-figure"><div class="lab-desk" role="img" aria-label="桌面左側有一個藍色杯子，中央有一本黃色筆記本，右側有一盆植物。"><i class="lab-cup"></i><i class="lab-book"></i><i class="lab-pot"></i></div><figcaption>校園自習室桌面示意</figcaption></figure>
+<label for="imageQuestion">選擇提示詞</label><select id="imageQuestion"><option value="open">圖中有什麼？</option><option value="evidence">只列出看得到的物件和位置，不確定就標記。</option></select>
+<blockquote class="lab-answer" id="imageExample" aria-live="polite"></blockquote>
+<fieldset><legend>勾選這段回答漏看或無法由圖中證實的敘述</legend><div id="imageClaims"></div></fieldset>
+<div class="row"><button type="button" class="primary" id="imageCheck">檢查證據</button></div>
+<p class="status" id="imageFeedback" role="status">先勾選有問題的敘述，再檢查。</p>
+<p class="notice">回答是課堂預設示例。試完兩種提示詞後，在學習紀錄各寫下至少一個判斷及其依據。</p>
+</div>
 </section>
 <section id="agent" hidden>
  <h2>AI Agent 任務挑戰</h2><p class="intro">把工具卡排成工作流程。觀察 Agent 何時需要使用搜尋、整理及檢查工具。</p>
@@ -327,6 +356,17 @@ button:disabled{opacity:.45;cursor:default}
  <div id="agentLog" class="log" aria-live="polite"></div>
  <div class="status" id="agentStatus" aria-live="polite">請安排任務規劃、工具使用及結果檢查的順序。</div><p class="notice">本活動是可解釋的流程模擬，工具輸出為預設範例，不會執行外部搜尋或發送資料。</p>
  <details class="challenge"><summary>動手挑戰（點開看任務）</summary>故意將驗證步驟移到搜尋之前，再重新排序。比較流程能否取得所需的資訊及可靠結果。</details>
+
+<div class="extension lab-extension" id="recoveryLab">
+<h3>Agent 遇到例外時怎麼辦？</h3>
+<p>你請 Agent 查詢校園科技展的開放時間。選擇突發狀況，再決定下一步。</p>
+<label for="agentIncident">模擬狀況</label><select id="agentIncident"><option value="timeout">搜尋逾時</option><option value="conflict">資料來源互相矛盾</option></select>
+<p class="lab-answer" id="agentIncidentMessage"></p>
+<div class="row" id="agentRecoveryActions"><button type="button" data-agent-recovery="retry">重試原工具</button><button type="button" data-agent-recovery="source">找另一個官方來源</button><button type="button" data-agent-recovery="human">交由人工確認</button><button type="button" id="agentRecoveryReset">重設情境</button></div>
+<ol class="log" id="agentRecoveryLog" aria-label="例外處理紀錄"></ol>
+<p class="status" id="agentRecoveryStatus" role="status">請選擇下一步。</p>
+<p class="notice">這些是預設的模擬工具結果。試完兩種情境後，在學習紀錄說明哪種情況適合重試，哪種需要核對來源。</p>
+</div>
 </section>
 <section id="sensor" hidden>
  <h2>手機體感避障挑戰</h2><p class="intro">用手機傾斜控制藍色小球，避開灰色障礙，收集 3 顆黃色星星。也可使用方向鍵操作。</p>
@@ -346,6 +386,19 @@ button:disabled{opacity:.45;cursor:default}
 <table id="driveTable" class="drive-table" hidden><thead><tr><th>連線狀況</th><th>時間</th><th>撞擊</th><th>出車道</th></tr></thead><tbody id="driveRows"></tbody></table>
 <p class="notice">路線固定，方便比較。延遲與斷線時間是教學用設定，不代表真實網路的表現。</p>
 <details class="challenge"><summary>動手挑戰（點開看任務）</summary>三種連線各開一次並截圖成績。再開啟「斷線時自動減速」，比較安全和速度之間的取捨。</details></div>
+
+<div class="extension lab-extension" id="fusionLab">
+<h3>感測器融合｜車子看不清楚時怎麼辦？</h3>
+<p>用相同路段的六筆模擬觀測，比較相機、距離感測器，以及結合兩者時的煞車判斷。</p>
+<div class="controls-grid"><label for="fusionWeather">場景<select id="fusionWeather"><option value="clear">晴天</option><option value="glare">逆光</option><option value="occluded">視線遮擋</option></select></label>
+<label for="fusionPolicy">兩種感測器判斷不同時<select id="fusionPolicy"><option value="brake">先煞車</option><option value="continue">繼續前進</option></select></label></div>
+<div class="row"><button type="button" class="primary" id="fusionRun">比較三種判斷</button></div>
+<table class="drive-table" id="fusionResults" hidden><caption>同一路段的三種判斷結果</caption><thead><tr><th scope="col">方式</th><th scope="col">漏判</th><th scope="col">誤停</th></tr></thead><tbody id="fusionScores"></tbody></table>
+<details class="challenge" id="fusionEvents" hidden><summary>查看每筆觀測與煞車決策</summary><ol id="fusionReadings"></ol></details>
+<p class="status" id="fusionStatus" role="status">選擇場景後，先預測哪種方式可能漏判。</p>
+<p class="notice">漏判是有障礙卻未煞車，誤停是無障礙卻煞車。兩者都回報有障礙時會煞車，都回報無障礙時會繼續。這是固定資料的教學模擬。</p>
+<p class="notice">在同一場景切換兩種決策，記下融合方式的漏判與誤停，再解釋為什麼結果會改變。</p>
+</div>
 </section>
 <section id="detective" hidden>
  <h2>真假 AI 偵探</h2><p class="intro">你收到一則科技新聞或社群訊息。先蒐集證據，再判斷它是否可以信任。</p>
@@ -1253,4 +1306,173 @@ if(framed&&typeof standalonePage==="function"){
 }
 
 navigate((window.SITE_EMBED?document.body.dataset.start:location.hash.slice(1))||"home",false);
-</script></body></html>
+</script>
+<script>
+(function () {
+  "use strict";
+  const el = (id) => document.getElementById(id);
+  const cases = {
+    open: {
+      answer: "左側有藍色杯子，中央有筆記本，右側有植物。杯裡裝著咖啡。",
+      claims: [
+        ["左側有藍色杯子", false],
+        ["中央有筆記本", false],
+        ["右側有植物", false],
+        ["杯裡裝著咖啡", true]
+      ],
+      evidence: "圖中看不出杯裡裝了什麼。"
+    },
+    evidence: {
+      answer: "左側有一個藍色杯子。右側有一盆植物。杯中內容物不確定。",
+      claims: [
+        ["左側有藍色杯子", false],
+        ["右側有一盆植物", false],
+        ["杯中內容物不確定", false],
+        ["回答漏了中央的黃色筆記本", true]
+      ],
+      evidence: "中央看得到黃色筆記本。承認杯中內容物不確定是合理的。"
+    }
+  };
+  const renderVision = () => {
+    const selected = cases[el("imageQuestion").value];
+    el("imageExample").textContent = selected.answer;
+    el("imageClaims").replaceChildren(...selected.claims.map(([claim]) => {
+      const label = document.createElement("label");
+      label.className = "lab-option";
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      label.append(input, claim);
+      return label;
+    }));
+    el("imageFeedback").textContent = "先勾選有問題的敘述，再檢查。";
+  };
+  el("imageQuestion").addEventListener("change", renderVision);
+  el("imageCheck").addEventListener("click", () => {
+    const selected = cases[el("imageQuestion").value];
+    const choices = Array.from(el("imageClaims").querySelectorAll("input"));
+    if (!choices.some((choice) => choice.checked)) {
+      el("imageFeedback").textContent = "請先勾選至少一個有問題的敘述。";
+      return;
+    }
+    const correct = choices.every((choice, index) => choice.checked === selected.claims[index][1]);
+    el("imageFeedback").textContent = (correct ? "判斷正確。" : "再對照插圖。") + selected.evidence;
+  });
+  renderVision();
+
+  const incidents = {
+    timeout: "搜尋工具等待逾時，目前沒有取回資料。",
+    conflict: "去年公告寫 10:00，未標日期的轉貼寫 13:00。兩者都還無法確認本次時間。"
+  };
+  let recoverySteps = 0;
+  let retries = 0;
+
+  function resetRecovery() {
+    recoverySteps = 0;
+    retries = 0;
+    el("agentIncidentMessage").textContent = incidents[el("agentIncident").value];
+    el("agentRecoveryLog").replaceChildren();
+    el("agentRecoveryStatus").textContent = "請選擇下一步。";
+    el("agentRecoveryActions").querySelectorAll("[data-agent-recovery]").forEach((button) => { button.disabled = false; });
+  }
+
+  function recoveryResult(action) {
+    const timeout = el("agentIncident").value === "timeout";
+    if (action === "human") {
+      return ["已暫停並把目前線索交給人工確認。開放時間標為待確認。", true];
+    }
+    if (action === "source") {
+      return ["查到校園科技展本屆官網及主辦單位公告，兩處均載明本次 11:00 開放。已記錄來源並回報。", true];
+    }
+    retries += 1;
+    if (timeout && retries === 1) {
+      return ["本次重試成功取回活動列表，但列表只有日期。請查閱有開放時間的官方公告。", false];
+    }
+    if (!timeout && retries === 1) {
+      return ["搜尋成功，但仍返回相同的兩則資料。重試無法核對來源日期。", false];
+    }
+    return ["重試次數已用完。請改查其他官方來源，或交由人工確認。", false];
+  }
+
+  el("agentIncident").addEventListener("change", resetRecovery);
+  el("agentRecoveryReset").addEventListener("click", resetRecovery);
+  el("agentRecoveryActions").querySelectorAll("[data-agent-recovery]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const [message, done] = recoveryResult(button.dataset.agentRecovery);
+      const item = document.createElement("li");
+      item.textContent = button.textContent + "／" + message;
+      el("agentRecoveryLog").append(item);
+      recoverySteps += 1;
+      el("agentRecoveryStatus").textContent = done ? "已結束流程，共執行 " + recoverySteps + " 步。" : message;
+      if (retries >= 2) el("agentRecoveryActions").querySelector('[data-agent-recovery="retry"]').disabled = true;
+      if (done) el("agentRecoveryActions").querySelectorAll("[data-agent-recovery]").forEach((option) => { option.disabled = true; });
+    });
+  });
+  resetRecovery();
+
+  const events = [
+    ["車輛停在路中", true],
+    ["車道淨空", false],
+    ["行人進入車道", true],
+    ["路邊標誌在車道外", false],
+    ["紙箱落在車道內", true],
+    ["車道淨空，旁邊有護欄", false]
+  ];
+  // Every pair gives the camera and range sensor readings for the same event.
+  const readings = {
+    clear: [[1,1], [0,0], [1,1], [0,0], [1,0], [0,0]],
+    glare: [[1,1], [0,0], [0,1], [1,0], [0,1], [1,0]],
+    occluded: [[0,1], [0,0], [1,0], [0,0], [1,1], [0,1]]
+  };
+
+  function clearFusion() {
+    el("fusionResults").hidden = true;
+    el("fusionEvents").hidden = true;
+    el("fusionEvents").open = false;
+    el("fusionScores").replaceChildren();
+    el("fusionReadings").replaceChildren();
+    el("fusionStatus").textContent = "條件已更新，請重新比較。";
+  }
+
+  function runFusion() {
+    const brakeOnDisagreement = el("fusionPolicy").value === "brake";
+    const stats = ["只用相機", "只用距離感測器", "感測器融合"].map((name) => ({name, missed: 0, falseStop: 0}));
+    const scan = readings[el("fusionWeather").value];
+    const items = events.map(([name, obstacle], index) => {
+      const [camera, rangeSensor] = scan[index].map(Boolean);
+      const combined = camera === rangeSensor ? camera : brakeOnDisagreement;
+      [camera, rangeSensor, combined].forEach((brake, mode) => {
+        if (obstacle && !brake) stats[mode].missed += 1;
+        if (!obstacle && brake) stats[mode].falseStop += 1;
+      });
+      const item = document.createElement("li");
+      item.textContent = name + "｜相機 " + (camera ? "有障礙" : "無障礙") +
+        "，距離感測器 " + (rangeSensor ? "有障礙" : "無障礙") + "，融合判斷 " + (combined ? "煞車" : "前進");
+      return item;
+    });
+    const rows = stats.map(({name, missed, falseStop}) => {
+      const row = document.createElement("tr");
+      const label = document.createElement("th");
+      label.scope = "row";
+      label.textContent = name;
+      row.append(label);
+      [missed, falseStop].forEach((count) => {
+        const cell = document.createElement("td");
+        cell.textContent = String(count);
+        row.append(cell);
+      });
+      return row;
+    });
+    el("fusionScores").replaceChildren(...rows);
+    el("fusionReadings").replaceChildren(...items);
+    el("fusionResults").hidden = false;
+    el("fusionEvents").hidden = false;
+    const {missed, falseStop} = stats[2];
+    el("fusionStatus").textContent = "本次融合判斷漏判 " + missed + " 次、誤停 " + falseStop + " 次。試著切換分歧時的決策再比較。";
+  }
+
+  el("fusionWeather").addEventListener("change", clearFusion);
+  el("fusionPolicy").addEventListener("change", clearFusion);
+  el("fusionRun").addEventListener("click", runFusion);
+})();
+</script>
+</body></html>
