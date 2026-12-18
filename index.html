@@ -246,6 +246,15 @@ main>section{scroll-margin-top:60px}
 .voice .bar{margin:10px 0}.voice label{display:block;font-size:14px;font-weight:700}.voice label strong{float:right;color:var(--teal)}
 .voice input{width:100%;margin-top:8px}.voice .notice{margin:4px 0 0}
 button:disabled{opacity:.45;cursor:default}
+
+.play-box{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;scroll-margin-top:8px}
+.play-bar{display:flex;align-items:center;justify-content:space-between;background:#f0f4f7;padding:6px 8px 6px 14px}
+.play-bar button{min-height:38px;padding:4px 14px}
+.play-area{position:relative;overflow:hidden;height:200px}
+#gameFrame{display:block;border:0;border-radius:0;margin:0;max-width:none;min-height:0;transform-origin:0 0}
+.play-box.big{position:fixed;inset:0;z-index:50;margin:0;border:0;border-radius:0;display:flex;flex-direction:column}
+.play-box.big .play-area{flex:1;min-height:0}
+.no-scroll{overflow:hidden}
 </style></head><body><header><div class="shell"><div class="eyebrow">淡江大學｜電子與電腦科技</div><h1>口袋科技實驗室</h1><p>用手機動手做十個科技實驗，探索晶片、人工智慧和智慧機器人。</p></div></header><main class="shell"><div id="openBar" class="open-bar" hidden><p id="openNote">要用體感或麥克風，請先獨立開啟。其他功能可直接在這裡操作。</p><button id="openAlone" class="primary">獨立開啟</button></div><nav aria-label="平台導覽"><button data-page="home" class="active">← 活動列表</button></nav><section id="home"><div class="home-head"><h2>每週科技實驗</h2><span class="progress" id="progressText">0 / 10 項已完成</span></div><div class="lesson-grid"><button class="lesson-card" data-page="logic"><div class="badge-line"><span class="week">第 02 週</span><span>3/2</span><span class="kind">實際電路模擬</span></div><h3>晶片邏輯與顯示科技</h3><p>操控邏輯閘、RGB 像素與 LCD／OLED 顯示原理，探索消費電子。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="compute"><div class="badge-line"><span class="week">第 03 週</span><span>3/9</span><span class="kind">運算模型</span></div><h3>CPU、GPU、NPU 運算探索</h3><p>改變平行運算條件，再為影像、AI 推論及一般工作分配處理器。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="iot"><div class="badge-line"><span class="week">第 04 週</span><span>3/16</span><span class="kind">規則模擬</span></div><h3>智慧家庭與行動通訊</h3><p>用拍手和搖晃觸發智慧家電規則，再模擬雲端／邊緣資料傳輸。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="learn"><div class="badge-line"><span class="week">第 05 週</span><span>3/23</span><span class="kind">實際分類演算法</span></div><h3>大數據與 AI 分類實驗</h3><p>調整資料量、類別比例與標籤品質，訓練模型並比較固定測試集準確率。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="webcraft"><div class="badge-line"><span class="week">第 06 週</span><span>3/30</span><span class="kind">網頁製作</span></div><h3>AI 網頁創作挑戰</h3><p>設計遊戲、產生提示詞，試玩或預覽 AI 回傳的 HTML。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="creative"><div class="badge-line"><span class="week">第 08 週</span><span>4/13</span><span class="kind">瀏覽器創作</span></div><h3>多模態創意工坊</h3><p>製作故事卡、語音與跨模態提示詞。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="agent"><div class="badge-line"><span class="week">第 11 週</span><span>5/4</span><span class="kind">流程模擬</span></div><h3>AI Agent 任務挑戰</h3><p>將多步驟工具卡排成工作流程並試著執行。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="robot"><div class="badge-line"><span class="week">第 12 週</span><span>5/11</span><span class="kind">實際搜尋演算法</span></div><h3>機器人迷宮</h3><p>用虛擬搖桿遙控機器人，再和最短路徑比較。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="sensor"><div class="badge-line"><span class="week">第 13 週</span><span>5/18</span><span class="kind">手機方向感測</span></div><h3>手機體感避障挑戰</h3><p>傾斜手機收集星星，再體驗訊號延遲與斷線下的遠端駕駛。</p><span class="completion">進入活動 →</span></button><button class="lesson-card" data-page="detective"><div class="badge-line"><span class="week">第 14 週</span><span>5/25</span><span class="kind">查證情境模擬</span></div><h3>真假 AI 偵探</h3><p>採集來源、時間及佐證線索，提出可信度判斷。</p><span class="completion">進入活動 →</span></button></div><p class="notice">所有實驗皆可在本機網頁操作。裝置可能有不同的感測器或語音功能支援，體感實驗備有方向鍵操作。</p></section><section id="logic">
   <h2>晶片裡的邏輯開關</h2>
   <p class="intro">選擇邏輯閘，再切換 A、B 訊號。觀察輸出以及燈泡變化。</p>
@@ -295,7 +304,7 @@ button:disabled{opacity:.45;cursor:default}
  <div class="row"><button class="primary" id="makePrompt">產生提示詞</button><button id="demoGame">試玩內建遊戲</button></div>
  <label class="label" for="webPrompt">網頁製作提示詞</label><textarea id="webPrompt" rows="4" readonly></textarea><button id="copyPrompt">複製提示詞</button>
  <label class="label" for="customHTML">外部 AI 產生的 HTML（選填）</label><textarea id="customHTML" rows="4" placeholder="貼上完整 HTML 後，按預覽網頁"></textarea><button id="previewHTML">預覽網頁</button>
- <iframe id="gameFrame" title="遊戲預覽" sandbox="allow-scripts"></iframe>
+ <div id="playBox" class="play-box"><div class="play-bar"><strong>預覽</strong><button id="playBig" disabled>放大試玩</button></div><div id="playArea" class="play-area"><iframe id="gameFrame" title="遊戲預覽" sandbox="allow-scripts"></iframe></div></div>
  <div class="status" id="webStatus" aria-live="polite">選擇設計條件後，先試玩內建網頁。</div><p class="notice">內建範例是由瀏覽器依選項建立；如需真正的生成式 AI，可將提示詞複製到課堂指定 AI 工具。</p>
  <details class="challenge"><summary>動手挑戰（點開看任務）</summary>更換主題、難度及風格，製作一個同學願意玩的遊戲。比較提示詞新增規格前後的完成度。</details>
 </section>
@@ -627,21 +636,61 @@ function builtinGame(theme,diff,color){
  if(theme==="math")game='<div id="question"></div><input id="answer" type="number" inputmode="numeric"><button id="check">送出</button><script>let a,b,score=0,active=false,end,timer;const s=document.getElementById("status"),q=document.getElementById("question"),inp=document.getElementById("answer");function next(){a=1+Math.floor(Math.random()*'+(diff==="hard"?45:diff==="medium"?20:9)+');b=1+Math.floor(Math.random()*'+(diff==="hard"?45:diff==="medium"?20:9)+');q.textContent=a+" + "+b+" = ?";inp.value="";inp.focus()}document.getElementById("start").onclick=()=>{clearInterval(timer);score=0;active=true;end=Date.now()+'+duration*1000+';next();timer=setInterval(()=>{let left=Math.max(0,Math.ceil((end-Date.now())/1000));s.textContent="分數 "+score+"｜"+left+" 秒";if(!left){active=false;clearInterval(timer);q.textContent="完成！"}},200)};document.getElementById("check").onclick=()=>{if(!active)return;if(Number(inp.value)===a+b){score++;next()}else{s.textContent="再試一次"} };<\/script>';
  return '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+common+'</head><body>'+title+game+'</body></html>';
 }
+/* 預覽自動調整：預覽頁回報內容大小，外層調整高度，過寬時等比例縮小。 */
+const fitScript='<script>(()=>{const send=()=>{const d=document.documentElement,b=document.body;if(!b)return;const s=getComputedStyle(b);parent.postMessage({previewSize:[Math.max(d.scrollWidth,b.scrollWidth),d.scrollHeight,Math.ceil(b.getBoundingClientRect().height+parseFloat(s.marginTop)+parseFloat(s.marginBottom)),innerWidth,innerHeight]},"*")};addEventListener("load",()=>{send();setTimeout(send,400);if(window.ResizeObserver){const r=new ResizeObserver(send);r.observe(document.documentElement);r.observe(document.body)}if(window.MutationObserver)new MutationObserver(()=>requestAnimationFrame(send)).observe(document.body,{childList:true,subtree:true})});addEventListener("resize",()=>setTimeout(send,60))})()<\/script>';
+let fit={w:0,h:0,shrunk:false,over:0,locked:false},playBigOn=false;
+const baseHeight=()=>Math.max(320,Math.round(window.innerHeight*0.62));
+function resetFit(){fit={w:0,h:baseHeight(),shrunk:false,over:0,locked:false};layoutPreview()}
+function layoutPreview(){
+ const frame=byId("gameFrame"),area=byId("playArea"),room=area.clientWidth;if(!room)return;
+ const width=Math.max(room,fit.w),scale=room/width;
+ const height=playBigOn?Math.round(area.clientHeight/scale):fit.h;
+ frame.style.width=width+"px";frame.style.height=height+"px";
+ frame.style.transform=scale<1?"scale("+scale+")":"";
+ area.style.height=playBigOn?"":Math.round(height*scale)+"px";
+}
+window.addEventListener("message",event=>{
+ const size=event.data&&event.data.previewSize;
+ if(event.source!==byId("gameFrame").contentWindow||!Array.isArray(size)||size.length!==5||!size.every(Number.isFinite))return;
+ const [sw,sh,body,iw,ih]=size;
+ if(sw>iw+2&&fit.w<1600){const next=Math.min(1600,Math.ceil(sw));if(next>fit.w){fit.w=next;layoutPreview();return}}
+ if(playBigOn||fit.locked||Math.abs(ih-fit.h)>2)return;
+ const over=sh-ih;
+ if(over>2){
+  // 內容高度跟著視窗一起變大，代表網頁使用 100vh，不再加高
+  if(fit.over&&Math.abs(over-fit.over)<3){fit.h=ih-fit.over;fit.locked=true}
+  else{fit.over=over;fit.h=Math.min(2400,sh);if(fit.h===2400)fit.locked=true}
+  layoutPreview();
+ }else if(!fit.shrunk&&body>0&&body<ih-8){fit.shrunk=true;fit.h=Math.max(260,body);layoutPreview()}
+ else fit.over=0;
+});
+window.addEventListener("resize",layoutPreview);
+function setBig(on){
+ if(playBigOn===on)return;playBigOn=on;byId("playBox").classList.toggle("big",on);document.body.classList.toggle("no-scroll",on);
+ setText("playBig",on?"關閉放大":"放大試玩");layoutPreview();
+}
+byId("playBig").onclick=()=>setBig(!playBigOn);
+function cleanHTML(text){ // 去掉 AI 回覆中的說明文字與 ``` 標記
+ const start=text.search(/<!doctype html|<html[\s>]/i);if(start<0)return text.replace(/^\s*```\w*\s*|\s*```\s*$/g,"");
+ const end=text.toLowerCase().lastIndexOf("</html>");return text.slice(start,end>start?end+7:undefined).replace(/\s*```\s*$/,"");
+}
 function safePreview(html){
+ resetFit();byId("playBig").disabled=false;
  const policy='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; font-src data:; connect-src \'none\'; form-action \'none\';">';
  const clean=html.trim().replace(/^<!doctype[^>]*>/i,"");
  let contents;
- if(/<head\b[^>]*>/i.test(clean))contents=clean.replace(/<head\b[^>]*>/i,match=>match+policy);
- else if(/<html\b[^>]*>/i.test(clean))contents=clean.replace(/<html\b[^>]*>/i,match=>match+"<head>"+policy+"</head>");
- else contents='<html lang="zh-Hant"><head>'+policy+'</head><body>'+clean+'</body></html>';
- byId("gameFrame").srcdoc="<!doctype html>"+contents;
+ if(/<head\b[^>]*>/i.test(clean))contents=clean.replace(/<head\b[^>]*>/i,match=>match+policy+fitScript);
+ else if(/<html\b[^>]*>/i.test(clean))contents=clean.replace(/<html\b[^>]*>/i,match=>match+"<head>"+policy+fitScript+"</head>");
+ else contents='<html lang="zh-Hant"><head>'+policy+fitScript+'</head><body>'+clean+'</body></html>';
+ // 每次換全新的框架，避免前一個遊戲殘留或畫面未重繪
+ const old=byId("gameFrame"),frame=old.cloneNode(false);frame.srcdoc="<!doctype html>"+contents;old.replaceWith(frame);layoutPreview();
 }
 byId("makePrompt").onclick=makeWebPrompt;byId("copyPrompt").onclick=()=>copyText(value("webPrompt"),"webStatus");
 function updateWebDesign(){makeWebPrompt();setText("webStatus","設計條件已更新，可重新試玩內建遊戲或複製新提示詞。")}
 ["gameTheme","gameDiff","gameStyle"].forEach(id=>byId(id).onchange=updateWebDesign);
 byId("gameIdea").oninput=updateWebDesign;
 byId("demoGame").onclick=()=>{makeWebPrompt();safePreview(builtinGame(value("gameTheme"),value("gameDiff"),value("gameStyle")));setText("webStatus","已載入自訂條件的內建遊戲。")};
-byId("previewHTML").onclick=()=>{const source=value("customHTML").trim();if(!source){setText("webStatus","請先貼上 HTML，或試玩內建遊戲。");return}safePreview(source);setText("webStatus","已隔離預覽貼上的 HTML。")};makeWebPrompt();
+byId("previewHTML").onclick=()=>{const source=value("customHTML").trim();if(!source){setText("webStatus","請先貼上 HTML，或試玩內建遊戲。");return}const page=cleanHTML(source);safePreview(page);setText("webStatus",/<html[\s>]/i.test(page)&&!/<\/html>/i.test(page)?"已預覽，但程式碼結尾沒有 </html>，可能沒有複製完整。":"已載入預覽，大小會自動調整。按「放大試玩」可用整個螢幕操作。");byId("playBox").scrollIntoView({block:"start"})};makeWebPrompt();
 
 const storyCanvas=byId("storyCanvas"),storyCtx=storyCanvas.getContext("2d");
 const sceneNames={space:"太空探險",ocean:"深海研究",city:"智慧城市"},moodNames={bright:"明亮活潑",calm:"冷靜專注",mystery:"神祕探索"};
@@ -911,6 +960,7 @@ function navigate(id,updateHash=true){
  }
  if(currentPanel==="creative"&&voiceState!=="idle"){stopStory();setText("creativeStatus","語音已停止。")}
  if(currentPanel==="compute")stopRace();
+ if(currentPanel==="webcraft")setBig(false);
  if(currentPanel==="robot"&&timer){clearInterval(timer);timer=null;drawBoard();setText("robotStatus","導航已暫停，可重新規劃路徑。")}
  if(currentPanel!==null&&window.interactReady)onLeavePanel(currentPanel);
  currentPanel=id;
